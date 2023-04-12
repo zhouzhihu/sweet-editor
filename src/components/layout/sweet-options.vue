@@ -62,8 +62,8 @@ export default {
       });
       if (this.tabGroup !== "group") {
         this.tabs = this.apiGroupTabs.concat(this.commonTabs);
-        this.selectedTab = this.tabs[0].id
-        //this.selectedTab = null;
+        //this.selectedTab = this.tabs[0].id
+        this.selectedTab = null;
       }
       this.tabGroup = "group";
     })

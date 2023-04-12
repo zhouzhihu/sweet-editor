@@ -72,7 +72,7 @@ export default {
           minimap: {
             enabled: false
           },
-          language: 'magicscript',
+          language: 'javascript',
           folding: true,
           lineDecorationsWidth: 0,
           wordWrap: 'on',

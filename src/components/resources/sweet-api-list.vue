@@ -180,7 +180,7 @@ export default {
           request.send(`/${contants.ESB_SERVICE_NAME}/api/list/api`, [], {method: 'GET'}).success(data => {
             this.listChildrenData = data || []
             this.initTreeData()
-            this.openItemById()
+            //this.openItemById()
             this.showLoading = false
             bus.$emit('status', '接口信息加载完毕')
             resolve()
@@ -253,6 +253,7 @@ export default {
       }
       this.tree = [...arrayToTree(this.listGroupData, {id: 0}, '', '', 0), ...groupItem['root']]
       this.sortTree()
+      this.rebuildTree(true)
     },
     // 重新构建tree的path和name,第一个参数表示是否全部折叠
     rebuildTree(folding) {
@@ -834,7 +835,7 @@ export default {
     },
     position(id){
       this.$nextTick(()=> {
-        this.rebuildTree(false)
+        //this.rebuildTree(false)
         this.openItemById(id)
       })
     },
