@@ -78,15 +78,14 @@ export default {
   methods: {
     // 初始化数据
     initData() {
-      this.showLoading = 3
+      this.showLoading = 2
       this.tree = []
       this.listChildrenData = []
       this.listGroupData = [
           { id: 'api',_type: 'root', name: '1.接口列表', parentId: 'root', path:'', selected: false, checkedHalf: false},
-          { id: 'function',_type: 'root', name: '2.函数列表', parentId: 'root', path:'', selected: false, checkedHalf: false},
-          { id: 'datasource',_type: 'root', name: '3.数据源', parentId: 'root', path:'', selected: false, checkedHalf: false}
+          { id: 'datasource',_type: 'root', name: '2.数据源', parentId: 'root', path:'', selected: false, checkedHalf: false}
       ]
-      request.send(`/${contants.ESB_SERVICE_NAME}/group/list?type=1`).success(data => {
+      request.send(`/${contants.ESB_SERVICE_NAME}/api/list/folder`, [], {method: 'GET'}).success(data => {
         data = data || []
         this.listGroupData.push(...data.map(it => {
           it.parentId = it.parentId == '0' ? 'api' : it.parentId;
@@ -95,7 +94,7 @@ export default {
           it._type = 'group';
           return it;
         }))
-        request.send(`/${contants.ESB_SERVICE_NAME}/list`).success(data => {
+        request.send(`/${contants.ESB_SERVICE_NAME}/api/list/api`, [], {method: 'GET'}).success(data => {
           data = data || []
           this.listChildrenData.push(...data.map(it => {
             it._type = 'api';
@@ -106,27 +105,7 @@ export default {
           this.showLoading--
         })
       })
-      request.send(`/${contants.ESB_SERVICE_NAME}/group/list?type=2`).success(data => {
-        data = data || []
-        this.listGroupData.push(...data.map(it => {
-          it.parentId = it.parentId == '0' ? 'function' : it.parentId;
-          it.selected = false;
-          it.checkedHalf = false;
-          it._type = 'group'
-          return it;
-        }))
-        request.send(`/${contants.ESB_SERVICE_NAME}/function/list`).success(data => {
-          data = data || []
-          this.listChildrenData.push(...data.map(it => {
-            it._type = 'function';
-            it.selected = false;
-            return it;
-          }))
-          this.initTreeData()
-          this.showLoading--
-        })
-      })
-      request.send(`/${contants.ESB_SERVICE_NAME}/datasource/list`).success(data => {
+      request.send(`/${contants.ESB_SERVICE_NAME}/connection/db/list`).success(data => {
         data = data || []
         this.listChildrenData.push(...data.filter(it => it.id).map(it => {
           it._type = 'datasource';
@@ -144,6 +123,8 @@ export default {
       // 1.把所有的分组id存map,方便接口列表放入,root为没有分组的接口
       let groupItem = {root: []}
       this.listGroupData.forEach(element => {
+        if (element.parentId == undefined)
+          element.parentId = 0
         groupItem[element.id] = []
         element.folder = true
         this.$set(element, 'opened', contants.DEFAULT_EXPAND)
@@ -154,7 +135,9 @@ export default {
       // 2.把所有的接口列表放入分组的children
       this.listChildrenData.forEach((element, index) => {
         element.tmp_id = element.id
-        if (groupItem[element.groupId]) {
+        if (groupItem[element.parentId]) {
+          groupItem[element.parentId].push(element)
+        } else if (groupItem[element.groupId]) {
           groupItem[element.groupId].push(element)
         } else {
           element.groupName = ''
