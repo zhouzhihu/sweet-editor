@@ -26,16 +26,17 @@ SweetWebSocket.prototype.messageReceived = function (e) {
     let index = payload.indexOf(",")
     let msgType = index === -1 ? payload : payload.substring(0, index)
     let args = []
-    while (index > -1) {
-        payload = payload.substring(index + 1)
-        if (payload.startsWith('[') || payload.startsWith('{')) {
-            args.push(JSON.parse(payload))
-            break;
-        }
-        let newIndex = payload.indexOf(",", index + 1)
-        args.push(newIndex === -1 ? payload : payload.substring(index + 1, newIndex))
-        index = newIndex
-    }
+    // while (index > -1) {
+    //     payload = payload.substring(index + 1)
+    //     if (payload.startsWith('[') || payload.startsWith('{')) {
+    //         args.push(JSON.parse(payload))
+    //         break;
+    //     }
+    //     let newIndex = payload.indexOf(",", index + 1)
+    //     args.push(newIndex === -1 ? payload : payload.substring(index + 1, newIndex))
+    //     index = newIndex
+    // }
+    args.push(payload.substring(index + 1))
     bus.$emit('ws_' + msgType, args)
 }
 SweetWebSocket.prototype.close = function () {
