@@ -6,6 +6,7 @@ const contants = {
   ESB_SERVICE_NAME: 'egrand-esb', // ESB服务名称
   AUTH_SERVICE_NAME: 'egrand-cloud-spb-auth', // 认证服务名称
   WEBSOCKET_SERVER: 'http://10.1.11.151:19016', //WebSocket服务地址
+  // WEBSOCKET_SERVER: 'http://10.1.10.97:19200', //WebSocket服务地址
   SERVER_URL: '', //接口对应的路径
   AUTO_SAVE: true, // 是否自动保存
   DECORATION_TIMEOUT: 10000,
@@ -22,6 +23,7 @@ const contants = {
   HEADER_MAGIC_TOKEN_VALUE: 'unauthorization',
   EGD_HEADER_VERSION_NAME: 'e-g-d-version',
   EGD_HEADER_VERSION_VALUE: 'zzh',
+  // EGD_HEADER_VERSION_VALUE: '',
   IGNORE_VERSION: 'ignore-version',
   RECENT_OPENED_TAB: 'recent_opened_tab',
   RECENT_OPENED: 'recent_opened',
