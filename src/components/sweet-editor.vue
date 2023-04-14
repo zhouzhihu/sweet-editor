@@ -11,7 +11,7 @@
     <div class="ma-main-container">
       <div class="ma-middle-container">
         <sweet-api-list v-show="toolbarIndex === 0" ref="apiList" :style="{ width: toolboxWidth }" class="not-select" />
-        <sweet-plugin-list v-show="toolbarIndex === 1" ref="functionList" :style="{ width: toolboxWidth }" class="not-select" />
+        <sweet-plugin-list v-show="toolbarIndex === 1" ref="pluginList" :style="{ width: toolboxWidth }" class="not-select" />
         <sweet-datasource-list v-show="toolbarIndex === 2" ref="datasourceList" :style="{ width: toolboxWidth }" class="not-select" />
         <div ref="resizer" class="ma-resizer-x" @mousedown="doResizeX"></div>
         <sweet-script-editor class="ma-editor-container" />
@@ -83,7 +83,8 @@ export default {
         this.showLogin = false
         Promise.all([
           this.$refs.apiList.initData(),
-          this.$refs.datasourceList.initData()
+          this.$refs.datasourceList.initData(),
+          this.$refs.pluginList.initData()
         ]).then(()=>{
           bus.$emit('login')
         })
@@ -209,10 +210,6 @@ export default {
       this.toolbarIndex = 0
       this.$refs.apiList.position(id)
     })
-    bus.$on('position-function', (id) => {
-      this.toolbarIndex = 1
-      this.$refs.functionList.position(id)
-    })
     this.open()
   },
   destroyed() {
@@ -242,7 +239,7 @@ export default {
       let rect = this.$refs.resizer.getBoundingClientRect()
       let container = this.$refs.apiList
       if (this.toolbarIndex === 1) {
-        container = this.$refs.functionList
+        container = this.$refs.pluginList
       } else if (this.toolbarIndex === 2) {
         container = this.$refs.datasourceList
       }
@@ -281,7 +278,6 @@ export default {
       try {
         JSON.parse(store.get(contants.RECENT_OPENED_TAB)).forEach(id => {
           this.$refs.apiList.openItemById(id)
-          this.$refs.functionList.openItemById(id)
         })
       } catch (e) {
         // ignore
@@ -293,7 +289,6 @@ export default {
         }
         openIds.forEach(id => {
           this.$refs.apiList.openItemById(id)
-          this.$refs.functionList.openItemById(id)
         })
       }
     }
