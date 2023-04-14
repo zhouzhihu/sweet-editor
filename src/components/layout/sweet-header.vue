@@ -149,7 +149,7 @@ export default {
       let selected = this.$refs.resourceExport.getSelected()
       if (selected.length > 0) {
         bus.$emit('status', `准备导出全部数据`)
-        request.send(`/${contants.ESB_SERVICE_NAME}/download`, JSON.stringify(selected), {
+        request.send(`/${contants.ESB_SERVICE_NAME}/api/export`, JSON.stringify(selected), {
           method: 'post',
           headers: {
             'Content-Type': 'application/json'
@@ -157,7 +157,7 @@ export default {
           transformRequest: [],
           responseType: 'blob'
         }).success(blob => {
-          downloadFile(blob, 'magic-api.zip')
+          downloadFile(blob, 'sweet-api.zip')
           bus.$emit('status', `全部数据已导出完毕`)
         });
       }
@@ -209,7 +209,7 @@ export default {
         let _upload = () => {
           this.showUploadDialog = false;
           bus.$emit('status', `准备${mode === 'full' ? '全量': '增量'}上传`)
-          request.send(`/${contants.ESB_SERVICE_NAME}/upload`, formData, {
+          request.send(`/${contants.ESB_SERVICE_NAME}/api/upload?mode=${mode}`, formData, {
             method: 'post',
             headers: {
               'Content-Type': 'multipart/form-data'

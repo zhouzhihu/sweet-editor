@@ -179,7 +179,9 @@ export default {
       let process = (node) => {
         array.push({
           type: node._type || 'group',
-          id: node.id
+          id: node.id,
+          parentId: node.parentId || '',
+          name: node.name
         })
         node.children && node.children.filter(it => it.selected).forEach(it => process(it))
       }
