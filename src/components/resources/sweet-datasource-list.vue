@@ -17,7 +17,7 @@
       </div>
       <ul v-show="!showLoading">
         <template v-for="(item,index) in datasources" >
-        <li v-if="item._searchShow === true || item._searchShow === undefined" :key="index" @click="showDetail(item)" @contextmenu.prevent="e => datasourceContextMenu(e, item)">
+        <li v-if="item._searchShow === true || item._searchShow === undefined" :key="index" @contextmenu.prevent="e => datasourceContextMenu(e, item)">
           <i class="ma-icon ma-icon-datasource"/>
           <label>{{item.name || '主数据源'}}</label>
           <span>({{item.key || 'default'}})</span>
@@ -32,8 +32,12 @@
       </div>
       <div class="no-data" v-show="!showLoading && (!datasources || datasources.length === 0)">无数据</div>
     </div>
-    <magic-dialog width="450px" height="450px" v-model="showDialog" :title="datasourceObj.id ? '修改数据源:' + datasourceObj.name : '创建数据源'" align="right" @onClose="toogleDialog(false)">
+    <magic-dialog width="450px" height="470px" v-model="showDialog" :title="datasourceObj.name ? '修改数据源:' + datasourceObj.name : '创建数据源'" align="right" @onClose="toogleDialog(false)">
       <template #content>
+        <div class="ds-form">
+          <label>类型</label>
+          <sweet-input :value.sync="datasourceObj.type" placeholder="数据源类型"/>
+        </div>
         <div class="ds-form">
           <label>名称</label>
           <sweet-input :value.sync="datasourceObj.name" placeholder="数据源名称，仅做展示使用"/>
@@ -105,6 +109,7 @@ export default {
       showDialog:false,
       datasourceObj: {
         id: "-1",
+        type: "",
         name: "",
         key: "",
         url: "",
@@ -154,7 +159,12 @@ export default {
       if(item.id){
         this.$magicContextmenu({
           menus: [{
+            label : '修改数据源',
+            icon: 'ma-icon-update',
+            onClick: ()=>this.showDetail(item)
+          },{
             label : '删除数据源',
+            icon: 'ma-icon-delete',
             onClick: ()=>this.deleteDataSource(item)
           }],
           event,
@@ -198,6 +208,7 @@ export default {
     getDataSourceObj(){
       let temp = {
         id: this.datasourceObj.id,
+        type: this.datasourceObj.type,
         name: this.datasourceObj.name,
         key: this.datasourceObj.key,
         maxRows: this.datasourceObj.maxRows,
@@ -272,6 +283,7 @@ export default {
     initDataSourceObj(){
       this.datasourceObj = {
         id: "-1",
+        type: "db",
         name: "",
         key: "",
         url: "",
@@ -290,6 +302,7 @@ export default {
         bus.$emit('status', `准备编辑数据源`)
         let temp = {...this.datasourceObj}
         delete temp.id
+        delete temp.type
         delete temp.name
         delete temp.key
         delete temp.maxRows

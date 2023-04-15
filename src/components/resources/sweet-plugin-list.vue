@@ -17,7 +17,7 @@
       <ul v-show="!showLoading">
         <template v-for="(item,index) in plugins" >
         <li v-if="item._searchShow === true || item._searchShow === undefined" :key="index" @contextmenu.prevent="e => pluginContextMenu(e, item)">
-          <i class="ma-icon ma-icon-settings"/>
+          <i class="ma-icon ma-icon-plugin"/>
           <label>{{item.pluginId}}</label>
           <span class="state">状态：[{{ pluginStates[item.pluginState] }}]   版本：[{{item.version}}]</span>
           <span class="description">{{ item.pluginDescription }}</span>
@@ -92,15 +92,19 @@ export default {
         this.$magicContextmenu({
           menus: [{
             label : '启动插件',
+            icon: 'ma-icon-run',
             onClick: ()=>this.pluginStart(item)
           },{
             label : '停止插件',
+            icon: 'ma-icon-stop',
             onClick: ()=>this.pluginStop(item)
           },{
             label : '卸载插件',
+            icon: 'ma-icon-clear',
             onClick: ()=>this.pluginUnload(item)
           },{
             label : '删除插件',
+            icon: 'ma-icon-delete',
             onClick: ()=>this.pluginDelete(item)
           }],
           event,

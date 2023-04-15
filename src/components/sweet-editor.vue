@@ -5,7 +5,7 @@
     <!-- 顶部Header -->
     <sweet-header :config="config" :themeStyle.sync="themeStyle" class="not-select" />
     <ul class="ma-toolbar-container not-select">
-      <li v-for="(item, index) in toolbars" :key="'toolbar_' + index" :class="{ selected: toolbarIndex === index }" @click="toolbarIndex = toolbarIndex === index ? -1 : index">{{ item }}<i class="ma-icon ma-icon-list"></i></li>
+      <li v-for="(item, index) in toolbars" :key="'toolbar_' + index" :class="{ selected: toolbarIndex === index }" @click="toolbarIndex = toolbarIndex === index ? -1 : index">{{ item.text }}<i :class="'ma-icon ' + item.icon"></i></li>
     </ul>
     <!-- 中间主要内容 -->
     <div class="ma-main-container">
@@ -73,7 +73,7 @@ export default {
   data() {
     return {
       loading: true,
-      toolbars: ['接口','插件', '数据源'],
+      toolbars: [{text: '接口', icon: 'ma-icon-api'}, {text: '插件', icon: 'ma-icon-plugin'}, {text: '数据源', icon: 'ma-icon-datasource'}],
       toolbarIndex: 0,
       toolboxWidth: 'auto', //工具条宽度
       themeStyle: {},
@@ -351,7 +351,7 @@ export default {
 
 .ma-toolbar-container > li > i {
   color: var(--icon-color);
-  font-size: 14px;
+  font-size: 16px;
   padding-top: 3px;
   display: inline-block;
 }

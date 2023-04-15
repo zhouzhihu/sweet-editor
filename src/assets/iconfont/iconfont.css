@@ -239,10 +239,18 @@
   content: "\e626";
 }
 
+.ma-icon-stop:before {
+  content: "\efae";
+}
+
 .ma-icon-parameter:before {
   content: "\e6e9";
 }
 
 .ma-icon-position:before {
   content: "\e60b";
+}
+
+.ma-icon-plugin:before {
+  content: "\efaf";
 }
