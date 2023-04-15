@@ -92,8 +92,13 @@ export default {
     }
   },
   beforeMount() {
-    contants.BASE_URL = this.config.baseURL || ''
-    contants.SERVER_URL = this.config.serverURL || ''
+    // 设置变量到store
+    store.get(contants.BASE_URL_STORE) ? contants.BASE_URL = store.get(contants.BASE_URL_STORE) : ""
+    store.get(contants.ESB_SERVICE_NAME_STORE) ? contants.ESB_SERVICE_NAME = store.get(contants.ESB_SERVICE_NAME_STORE) : ""
+    store.get(contants.AUTH_SERVICE_NAME_STORE) ? contants.AUTH_SERVICE_NAME = store.get(contants.AUTH_SERVICE_NAME_STORE) : ""
+    store.get(contants.WEBSOCKET_SERVER_STORE) ? contants.WEBSOCKET_SERVER = store.get(contants.WEBSOCKET_SERVER_STORE) : ""
+    store.get(contants.EGD_HEADER_VERSION_NAME) ? contants.EGD_HEADER_VERSION_VALUE = store.get(contants.EGD_HEADER_VERSION_NAME) : ""
+
     let link = `${location.protocol}//${location.host}${location.pathname}`.replace('/index.html', '');
     if (contants.BASE_URL.startsWith('http')) { // http开头
       link = contants.BASE_URL
@@ -214,7 +219,8 @@ export default {
   destroyed() {
     bus.$off();
     Key.unbind();
-    this.websocket.close();
+    if (this.websocket)
+      this.websocket.close();
   },
   methods: {
     // 隐藏loading

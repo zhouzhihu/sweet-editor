@@ -341,7 +341,7 @@ export default {
       this.editor.deltaDecorations(this.editor.getModel().getAllDecorations().filter(it => it.options.inlineClassName === 'squiggly-error').map(it => it.id), [])
       this.$set(this.info, 'running', true)
       let requestConfig = {
-        baseURL: contants.SERVER_URL,
+        baseURL: contants.BASE_URL + "/" + contants.ESB_SERVICE_NAME,
         url: utils.replaceURL('/' + this.info.groupPath + '/' + this.info.path),
         method: this.info.method,
         headers: {},
@@ -365,7 +365,6 @@ export default {
         this.$set(this.info, 'running', false)
         return;
       }
-      requestConfig.url = contants.SERVER_URL + requestConfig.url
       this.info.headers
           .filter(it => it.name)
           .forEach(it => {
@@ -423,7 +422,6 @@ export default {
       target.ext.sessionId = sessionId
       requestConfig.headers[contants.HEADER_REQUEST_SESSION] = contants.HEADER_REQUEST_SESSION_VALUE
       requestConfig.headers[contants.HEADER_SWEET_TOKEN] = contants.HEADER_SWEET_TOKEN_VALUE
-      requestConfig.headers[contants.EGD_HEADER_VERSION_NAME] = contants.EGD_HEADER_VERSION_VALUE
       this.mergeGlobalSettings(requestConfig)
       requestConfig.responseType = 'blob'
       requestConfig.validateStatus = () => true

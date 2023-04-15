@@ -23,8 +23,6 @@ export default {
     if (window.SWEET_EDITOR_CONFIG) {
       defaultConfig = {...defaultConfig, ...window.SWEET_EDITOR_CONFIG}
     }
-    defaultConfig.baseURL = process.env.NODE_ENV === 'development' ? 'http://10.1.10.97:30520' : 'http://10.1.10.97:30520';
-    defaultConfig.serverURL = process.env.NODE_ENV === 'development' ? 'http://10.1.10.97:30520/egrand-esb' : 'http://10.1.10.97:30520/egrand-esb';
     defaultConfig.inJar = true;
     return {
       config: defaultConfig

@@ -621,7 +621,7 @@ export default {
     },
     // 复制接口路径到剪贴板
     copyPathToClipboard(fileItem, relative) {
-      let path = replaceURL((relative ? '' : contants.SERVER_URL) + '/' + fileItem.groupPath + '/' + fileItem.path)
+      let path = replaceURL((relative ? '' : contants.BASE_URL + "/" + contants.ESB_SERVICE_NAME) + '/' + fileItem.groupPath + '/' + fileItem.path)
       try {
         var copyText = document.createElement('textarea')
         copyText.style = 'position:absolute;left:-99999999px'
