@@ -20,9 +20,9 @@
     <span title="导出接口" @click="download">
       <i class="ma-icon ma-icon-download"></i>
     </span>
-    <span title="远程推送" @click="remotePush">
+    <!-- <span title="远程推送" @click="remotePush">
       <i class="ma-icon ma-icon-push"></i>
-    </span>
+    </span> -->
     <span v-if="config.header.skin !== false" title="换肤" @click.stop="skinVisible = true">
       <i class="ma-icon ma-icon-skin"></i>
     </span>

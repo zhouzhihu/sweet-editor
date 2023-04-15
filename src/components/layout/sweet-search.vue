@@ -8,7 +8,7 @@
             <div class="ma-search-result-item" :class="{ selected: selectedItem.id === item.id }" v-for="(item, index) in searchList" :key="'ma-search-result-item' + index" @click="resultItemHandle(item)" @dblclick="resultItemDbHandle(item)">
               <div class="label" v-html="item.text"></div>
               <div class="name">{{ item.cache ? item.cache.groupName + '/' + item.cache.name : '' }}</div>
-              <div class="line" v-text="item.line"></div>
+              <!-- <div class="line" v-text="item.line"></div> -->
             </div>
           </div>
           <div v-show="searchList.length > 0" class="display-text">
@@ -114,7 +114,7 @@ export default {
       clearTimeout(this.searchListFlag)
       if (text) {
         this.searchListFlag = setTimeout(() => {
-          request.send(`/${contants.ESB_SERVICE_NAME}/search`,{ keyword: text }, { method: 'POST' }).success(data => {
+          request.send(`/${contants.ESB_SERVICE_NAME}/api/search`,{ keyword: text }, { method: 'POST' }).success(data => {
             this.searchList = data
             this.buildSearchList(text)
             if(data && data.length > 0){
@@ -136,11 +136,7 @@ export default {
         //item.text = item.text.replace(new RegExp(text, 'g'), `<span class="keyword">${text}</span>`)
         item.text = replaceKeywords(await this.getHighlight(item.text), text)
         // item.text = (await this.getHighlight(item.text)).replaceAll(/>(.|\s)*?(?=<\/?\w+[^<]*>)/g, it=> it.replaceAll(text, `<span class="keyword">${text}</span>`))
-        if (item.type === 1) {
-          item.cache = $parent.apiList.getItemById(item.id)
-        } else if (item.type === 2) {
-          item.cache = $parent.functionList.getItemById(item.id)
-        }
+        item.cache = $parent.apiList.getItemById(item.id)
       })
       this.$nextTick(() => {
         this.initEditor()
@@ -156,20 +152,16 @@ export default {
     },
     // 双击事件
     resultItemDbHandle(item) {
+      console.log(item)
       clearTimeout(this.listItemClickFlag)
       const $parent = this.$parent.$parent.$refs
-      if (item.type === 1) {
-        $parent.apiList.open(item.cache)
-      } else if (item.type === 2) {
-        $parent.functionList.open(item.cache)
-      }
+      $parent.apiList.open(item.cache)
       this.close()
       bus.$emit('search-open', item)
     },
     getDetail() {
-      // 1接口，2函数
       if (this.selectedItem.id) {
-        request.send(`/${contants.ESB_SERVICE_NAME}/${this.selectedItem.type == 1 ? '' : 'function/'}get?id=${this.selectedItem.id}`).success(data => {
+        request.send(`/${contants.ESB_SERVICE_NAME}/api/${this.selectedItem.id}/script`, [], {method: 'GET'}).success(data => {
           this.setValue(data.script)
         })
       }
