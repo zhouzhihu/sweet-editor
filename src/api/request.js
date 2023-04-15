@@ -109,7 +109,7 @@ class HttpRequest {
             ...requestConfig
         }
         _config.headers = _config.headers || {};
-        _config.headers[contants.HEADER_MAGIC_TOKEN] = 'bearer ' + contants.HEADER_MAGIC_TOKEN_VALUE
+        _config.headers[contants.HEADER_SWEET_TOKEN] = 'bearer ' + contants.HEADER_SWEET_TOKEN_VALUE
         _config.headers[contants.EGD_HEADER_VERSION_NAME] = contants.EGD_HEADER_VERSION_VALUE
         return this._axios.request(_config);
     }

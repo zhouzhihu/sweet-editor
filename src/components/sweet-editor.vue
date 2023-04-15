@@ -107,7 +107,6 @@ export default {
       let socketUrl = contants.WEBSOCKET_SERVER.replace("https","ws").replace("http","ws") + "/imserver/" + contants.HEADER_REQUEST_SESSION_VALUE
       this.websocket = new SweetWebSocket(socketUrl)
     })
-    //bus.$on('ws_open', () => bus.$emit('message', 'login', contants.HEADER_MAGIC_TOKEN_VALUE))
     contants.DEFAULT_EXPAND = this.config.defaultExpand !== false
     contants.JDBC_DRIVERS = this.config.jdbcDrivers || []
     contants.DATASOURCE_TYPES = this.config.datasourceTypes || []
@@ -257,7 +256,7 @@ export default {
       bus.$emit('update-window-size')
     },
     async login() {
-      contants.HEADER_MAGIC_TOKEN_VALUE = store.get(contants.HEADER_MAGIC_TOKEN) || contants.HEADER_MAGIC_TOKEN_VALUE
+      contants.HEADER_SWEET_TOKEN_VALUE = store.get(contants.HEADER_SWEET_TOKEN) || contants.HEADER_SWEET_TOKEN_VALUE
       bus.$emit('status', '尝试自动登录')
       request.send(`/${contants.AUTH_SERVICE_NAME}/current/user`, [], {method: 'GET'}).success(isLogin => {
         if (isLogin) {

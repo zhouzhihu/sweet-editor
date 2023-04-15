@@ -259,10 +259,10 @@ export default {
         title: '注销登录',
         content: `是否要注销登录「${this.user.nickName}」`,
         onOk: () => {
-          request.send(`/${contants.AUTH_SERVICE_NAME}/logout/token`, {token: contants.HEADER_MAGIC_TOKEN_VALUE, deviceId: -1}).success(() => {
+          request.send(`/${contants.AUTH_SERVICE_NAME}/logout/token`, {token: contants.HEADER_SWEET_TOKEN_VALUE, deviceId: -1}).success(() => {
             this.user = null;
-            contants.HEADER_MAGIC_TOKEN_VALUE = 'unauthorization';
-            store.remove(contants.HEADER_MAGIC_TOKEN);
+            contants.HEADER_SWEET_TOKEN_VALUE = 'unauthorization';
+            store.remove(contants.HEADER_SWEET_TOKEN);
             bus.$emit('logout')
             bus.$emit('status', '成功注销登录')
           })

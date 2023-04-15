@@ -422,15 +422,9 @@ export default {
       target.ext.requestConfig = requestConfig
       target.ext.sessionId = sessionId
       requestConfig.headers[contants.HEADER_REQUEST_SESSION] = contants.HEADER_REQUEST_SESSION_VALUE
-      requestConfig.headers[contants.HEADER_MAGIC_TOKEN] = contants.HEADER_MAGIC_TOKEN_VALUE
+      requestConfig.headers[contants.HEADER_SWEET_TOKEN] = contants.HEADER_SWEET_TOKEN_VALUE
       requestConfig.headers[contants.EGD_HEADER_VERSION_NAME] = contants.EGD_HEADER_VERSION_VALUE
       this.mergeGlobalSettings(requestConfig)
-      requestConfig.headers[contants.HEADER_REQUEST_BREAKPOINTS] = this.editor
-          .getModel()
-          .getAllDecorations()
-          .filter(it => it.options.linesDecorationsClassName === 'breakpoints')
-          .map(it => it.range.startLineNumber)
-          .join(',')
       requestConfig.responseType = 'blob'
       requestConfig.validateStatus = () => true
       let dataLen = 0

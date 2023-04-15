@@ -44,8 +44,8 @@ export default {
       }).success((res, response) => {
         if (res) {
           bus.$emit('status', '登录成功')
-          contants.HEADER_MAGIC_TOKEN_VALUE = res.access_token;
-          store.set(contants.HEADER_MAGIC_TOKEN, contants.HEADER_MAGIC_TOKEN_VALUE);
+          contants.HEADER_SWEET_TOKEN_VALUE = res.access_token;
+          store.set(contants.HEADER_SWEET_TOKEN, contants.HEADER_SWEET_TOKEN_VALUE);
           this.onLogin();
         } else {
           bus.$emit('status', '登录失败')
