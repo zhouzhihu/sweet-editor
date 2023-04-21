@@ -169,6 +169,10 @@ export default {
     },
     // 删除插件
     pluginDelete(item) {
+      if (item.pluginState !== "STOPPED") {
+        this.$magicAlert({content: `请先停止插件「${item.pluginId}(${item.version})」`})
+        return;
+      }
       bus.$emit('status', `准备删除插件「${item.pluginId}(${item.version})」`)
       this.$magicConfirm({
         title: '删除插件',

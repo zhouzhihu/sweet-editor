@@ -19,6 +19,8 @@ const contants = {
   EGD_HEADER_VERSION_NAME: 'e-g-d-version',
   EGD_HEADER_VERSION_VALUE: '',
   // EGD_HEADER_VERSION_VALUE: 'zzh',
+  EGD_HEADER_TENANT_NAME: 'x-tenant-header',
+  EGD_HEADER_TENANT_VALUE: 'spb',
   // 是否自动保存
   AUTO_SAVE: true,
   DECORATION_TIMEOUT: 10000,

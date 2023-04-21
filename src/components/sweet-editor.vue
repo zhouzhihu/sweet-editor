@@ -98,6 +98,7 @@ export default {
     store.get(contants.AUTH_SERVICE_NAME_STORE) ? contants.AUTH_SERVICE_NAME = store.get(contants.AUTH_SERVICE_NAME_STORE) : ""
     store.get(contants.WEBSOCKET_SERVER_STORE) ? contants.WEBSOCKET_SERVER = store.get(contants.WEBSOCKET_SERVER_STORE) : ""
     store.get(contants.EGD_HEADER_VERSION_NAME) ? contants.EGD_HEADER_VERSION_VALUE = store.get(contants.EGD_HEADER_VERSION_NAME) : ""
+    store.get(contants.EGD_HEADER_TENANT_NAME) ? contants.EGD_HEADER_TENANT_VALUE = store.get(contants.EGD_HEADER_TENANT_NAME) : ""
 
     let link = `${location.protocol}//${location.host}${location.pathname}`.replace('/index.html', '');
     if (contants.BASE_URL.startsWith('http')) { // http开头

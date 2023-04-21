@@ -18,6 +18,10 @@
         <sweet-input :value.sync="websocketUrl"/>
       </div>
       <div class="login-form">
+        <label>租户：</label>
+        <sweet-input :value.sync="egdTenant"/>
+      </div>
+      <div class="login-form">
         <label>运行版本(本地调试时使用)：</label>
         <sweet-input :value.sync="egdVersion"/>
       </div>
@@ -62,7 +66,8 @@ export default {
       esbServiceName: '',
       authServiceName: '',
       websocketUrl: '',
-      egdVersion: ''
+      egdVersion: '',
+      egdTenant: '',
     }
   },
   mounted() {
@@ -75,6 +80,7 @@ export default {
       this.authServiceName = store.get(contants.AUTH_SERVICE_NAME_STORE) ? store.get(contants.AUTH_SERVICE_NAME_STORE) : contants.AUTH_SERVICE_NAME
       this.websocketUrl = store.get(contants.WEBSOCKET_SERVER_STORE) ? store.get(contants.WEBSOCKET_SERVER_STORE) : contants.WEBSOCKET_SERVER
       this.egdVersion = store.get(contants.EGD_HEADER_VERSION_NAME) ? store.get(contants.EGD_HEADER_VERSION_NAME) : contants.EGD_HEADER_VERSION_VALUE
+      this.egdTenant = store.get(contants.EGD_HEADER_TENANT_NAME) ? store.get(contants.EGD_HEADER_TENANT_NAME) : contants.EGD_HEADER_TENANT_VALUE
     },
     doLogin() {
       request.send(`/${this.authServiceName}/login/token`, {
@@ -93,6 +99,8 @@ export default {
           store.set(contants.AUTH_SERVICE_NAME_STORE, this.authServiceName)
           contants.WEBSOCKET_SERVER = this.websocketUrl
           store.set(contants.WEBSOCKET_SERVER_STORE, this.websocketUrl)
+          contants.EGD_HEADER_VERSION_VALUE = this.egdTenant
+          store.set(contants.EGD_HEADER_TENANT_NAME, this.egdTenant)
           contants.EGD_HEADER_VERSION_VALUE = this.egdVersion
           store.set(contants.EGD_HEADER_VERSION_NAME, this.egdVersion)
           this.onLogin();
@@ -112,6 +120,7 @@ export default {
       store.remove(contants.AUTH_SERVICE_NAME_STORE)
       store.remove(contants.WEBSOCKET_SERVER_STORE)
       store.remove(contants.EGD_HEADER_VERSION_NAME)
+      store.remove(contants.EGD_HEADER_TENANT_NAME)
       window.onbeforeunload = null;
       window.location.reload()
     }

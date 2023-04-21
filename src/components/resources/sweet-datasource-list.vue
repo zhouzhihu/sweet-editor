@@ -32,11 +32,11 @@
       </div>
       <div class="no-data" v-show="!showLoading && (!datasources || datasources.length === 0)">无数据</div>
     </div>
-    <magic-dialog width="450px" height="470px" v-model="showDialog" :title="datasourceObj.name ? '修改数据源:' + datasourceObj.name : '创建数据源'" align="right" @onClose="toogleDialog(false)">
+    <magic-dialog width="450px" height="470px" v-model="showDialog" :title="datasourceObj.id !== '-1' ? '修改数据源:' + datasourceObj.name : '创建数据源'" align="right" @onClose="toogleDialog(false)">
       <template #content>
         <div class="ds-form">
           <label>类型</label>
-          <sweet-input :value.sync="datasourceObj.type" placeholder="数据源类型"/>
+          <sweet-select :options="types" :value.sync="datasourceObj.type" default-value="String" style="width: 100%"/>
         </div>
         <div class="ds-form">
           <label>名称</label>
@@ -46,27 +46,39 @@
           <label>Key</label>
           <sweet-input :value.sync="datasourceObj.key" placeholder="数据库key，后续代码中使用"/>
         </div>
-        <div class="ds-form">
+        <div class="ds-form" v-show="datasourceObj.type === 'redis'">
+          <label>Host</label>
+          <sweet-input :value.sync="datasourceObj.host" placeholder="Redis主机地址"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'redis'">
+          <label>端口</label>
+          <sweet-input :value.sync="datasourceObj.port" placeholder="Redis端口"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'redis'">
+          <label>数据库</label>
+          <sweet-input :value.sync="datasourceObj.database" placeholder="Redis数据库"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'db'">
           <label>URL</label>
           <sweet-input :value.sync="datasourceObj.url" placeholder="请输入jdbcurl，如：jdbc:mysql://localhost"/>
         </div>
-        <div class="ds-form">
+        <div class="ds-form" v-show="datasourceObj.type === 'db'">
           <label>用户名</label>
           <sweet-input :value.sync="datasourceObj.userName" placeholder="请输入数据库用户名"/>
         </div>
         <div class="ds-form">
           <label>密码</label>
-          <sweet-input :value.sync="datasourceObj.password" type="password" placeholder="请输入数据库密码"/>
+          <sweet-input :value.sync="datasourceObj.password" type="password" placeholder="密码"/>
         </div>
-        <div class="ds-form">
+        <div class="ds-form" v-show="datasourceObj.type === 'db'">
           <label>驱动类</label>
           <sweet-select :inputable="true" :border="true" :value.sync="datasourceObj.driverClassName" :options="drivers" :placeholder="'驱动类，可选，内部自动识别，也可以手动输入指定'"/>
         </div>
-        <div class="ds-form">
+        <div class="ds-form" v-show="datasourceObj.type === 'db'">
           <label>类型</label>
           <sweet-select :inputable="true" :border="true" :value.sync="datasourceObj.dataSourceType" :options="datasourceTypes" :placeholder="'数据源类型，可选，也可以手动输入指定'"/>
         </div>
-        <div class="ds-form">
+        <div class="ds-form" v-show="datasourceObj.type === 'db'">
           <label>maxRows</label>
           <sweet-input :value.sync="datasourceObj.maxRows" placeholder="最多返回条数，-1未不限制"/>
         </div>
@@ -76,7 +88,7 @@
         </div>
       </template>
       <template #buttons>
-        <button class="ma-button active" @click="doSave">{{ datasourceObj.id ? '修改' : '创建' }}</button>
+        <button class="ma-button active" @click="doSave">{{ datasourceObj.id !== '-1' ? '修改' : '创建' }}</button>
         <button class="ma-button" @click="doTest">测试连接</button>
         <button class="ma-button" @click="toogleDialog(false)">取消</button>
       </template>
@@ -112,6 +124,9 @@ export default {
         type: "",
         name: "",
         key: "",
+        host: "",
+        port: "",
+        database: "",
         url: "",
         userName: "",
         password: "",
@@ -135,6 +150,10 @@ export default {
           'org.apache.commons.dbcp2.BasicDataSource',
           ...contants.DATASOURCE_TYPES
       ].map(it => { return {text: it, value: it} }),
+      types: [
+        {text: '数据库', value: 'db'},
+        {text: 'Redis', value: 'redis'}
+      ],
       editor: null,
       // 是否展示loading
       showLoading: true
@@ -179,7 +198,7 @@ export default {
       this.datasources = []
       bus.$emit('status', '正在初始化数据源列表')
       return new Promise((resolve) => {
-        request.send(`/${contants.ESB_SERVICE_NAME}/connection/db/list`).success(data => {
+        request.send(`/${contants.ESB_SERVICE_NAME}/connection/list`).success(data => {
           this.datasources = data || []
           setTimeout(() => {
             this.showLoading = false
@@ -211,6 +230,9 @@ export default {
         type: this.datasourceObj.type,
         name: this.datasourceObj.name,
         key: this.datasourceObj.key,
+        host: this.datasourceObj.host,
+        port: this.datasourceObj.port,
+        database: this.datasourceObj.database,
         maxRows: this.datasourceObj.maxRows,
         dataSourceType: this.datasourceObj.dataSourceType,
         driverClassName: this.datasourceObj.driverClassName,
@@ -233,7 +255,7 @@ export default {
     },
     doTest(){
       bus.$emit('status', `测试数据源连接...`)
-      request.send(`/${contants.ESB_SERVICE_NAME}/connection/db/test`,JSON.stringify(this.getDataSourceObj()),{
+      request.send(`/${contants.ESB_SERVICE_NAME}/connection/test`,JSON.stringify(this.getDataSourceObj()),{
         method: 'post',
         headers: {
           'Content-Type': 'application/json'
@@ -265,7 +287,7 @@ export default {
         })
       }else{
         bus.$emit('status', `保存数据源「${this.datasourceObj.name}」...`)
-        request.send(`/${contants.ESB_SERVICE_NAME}/connection/db/save`,JSON.stringify(this.getDataSourceObj()),{
+        request.send(`/${contants.ESB_SERVICE_NAME}/connection/save`,JSON.stringify(this.getDataSourceObj()),{
           method: 'post',
           headers: {
             'Content-Type': 'application/json'
@@ -286,6 +308,9 @@ export default {
         type: "db",
         name: "",
         key: "",
+        host: "",
+        port: "",
+        database: "",
         url: "",
         userName: "",
         password: "",
@@ -305,6 +330,9 @@ export default {
         delete temp.type
         delete temp.name
         delete temp.key
+        delete temp.host
+        delete temp.port
+        delete temp.database
         delete temp.maxRows
         delete temp.dataSourceType
         delete temp.driverClassName
