@@ -27,27 +27,33 @@
       </div>
       <div class="login-form">
         <label>用户名：</label>
-        <sweet-input :onEnter="doLogin" :value.sync="username"/>
+        <sweet-input :onEnter="login" :value.sync="username"/>
       </div>
       <div class="login-form">
         <label>密码：</label>
-        <sweet-input :onEnter="doLogin" :value.sync="password" type="password"/>
+        <sweet-input :onEnter="login" :value.sync="password" type="password"/>
+      </div>
+      <div class="login-form">
+        <label>加密密码：</label>
+        <sweet-checkbox :value.sync="encrypt"/>
       </div>
     </template>
     <template #buttons>
       <button class="ma-button" @click="doReset">恢复默认参数</button>
-      <button class="ma-button active" @click="doLogin">登录</button>
+      <button class="ma-button active" @click="login">登录</button>
     </template>
   </magic-dialog>
 </template>
 
 <script>
 import SweetInput from '@/components/common/sweet-input'
+import SweetCheckbox from '@/components/common/sweet-checkbox'
 import MagicDialog from '@/components/common/modal/magic-dialog'
 import request from '@/api/request.js'
 import contants from '@/scripts/contants.js'
 import store from '@/scripts/store.js'
 import bus from "@/scripts/bus.js";
+import { encryptStr } from '@/scripts/encrypt.js'
 
 export default {
   name: 'SweetLogin',
@@ -56,6 +62,7 @@ export default {
   },
   components: {
     SweetInput,
+    SweetCheckbox,
     MagicDialog,
   },
   data() {
@@ -68,6 +75,8 @@ export default {
       websocketUrl: '',
       egdVersion: '',
       egdTenant: '',
+      encrypt: true,
+      publicKey: ''
     }
   },
   mounted() {
@@ -82,10 +91,26 @@ export default {
       this.egdVersion = store.get(contants.EGD_HEADER_VERSION_NAME) ? store.get(contants.EGD_HEADER_VERSION_NAME) : contants.EGD_HEADER_VERSION_VALUE
       this.egdTenant = store.get(contants.EGD_HEADER_TENANT_NAME) ? store.get(contants.EGD_HEADER_TENANT_NAME) : contants.EGD_HEADER_TENANT_VALUE
     },
+    login() {
+      if (this.encrypt) {
+        request.send(`/${this.authServiceName}/publicKey`, {}, {method: 'GET'}).success((res, response) => {
+          if (res) {
+            this.publicKey = res.publicKey
+            this.doLogin()
+          } else {
+            bus.$emit('status', '登录失败')
+            this.$magicAlert({
+              title: '登录',
+              content: '登录失败,公钥不正确'
+            })
+          }
+        })
+      }
+    },
     doLogin() {
       request.send(`/${this.authServiceName}/login/token`, {
         username: this.username,
-        password: this.password
+        password: this.encrypt ? encryptStr(this.publicKey, this.password) : this.password
       }).success((res, response) => {
         if (res) {
           bus.$emit('status', '登录成功')
