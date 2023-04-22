@@ -382,7 +382,10 @@ export default {
         Object.keys(params).forEach(key => {
           let value = params[key];
           if(value instanceof FileList){
-            value.forEach(file => formData.append(key, file, file.name))
+            for (let index = 0; index < value.length; index++) {
+              const element = value[index];
+              formData.append(key, element, element.name)
+            }
           }else{
             formData.append(key, value);
           }
