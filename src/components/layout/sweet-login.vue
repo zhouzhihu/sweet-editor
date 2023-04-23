@@ -35,7 +35,7 @@
       </div>
       <div class="login-form">
         <label>加密密码：</label>
-        <sweet-checkbox :value.sync="encrypt"/>
+        <sweet-checkbox :value.sync="encrypt" style="text-align: left;"/>
       </div>
     </template>
     <template #buttons>
