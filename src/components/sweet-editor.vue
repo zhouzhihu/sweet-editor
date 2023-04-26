@@ -13,6 +13,7 @@
         <sweet-api-list v-show="toolbarIndex === 0" ref="apiList" :style="{ width: toolboxWidth }" class="not-select" />
         <sweet-plugin-list v-show="toolbarIndex === 1" ref="pluginList" :style="{ width: toolboxWidth }" class="not-select" />
         <sweet-datasource-list v-show="toolbarIndex === 2" ref="datasourceList" :style="{ width: toolboxWidth }" class="not-select" />
+        <sweet-file-list v-show="toolbarIndex === 3" ref="fileList" :style="{ width: toolboxWidth }" class="not-select" />
         <div ref="resizer" class="ma-resizer-x" @mousedown="doResizeX"></div>
         <sweet-script-editor class="ma-editor-container" />
       </div>
@@ -36,6 +37,7 @@ import SweetLogin from './layout/sweet-login.vue'
 import SweetStatusBar from './layout/sweet-status-bar.vue'
 import SweetOptions from './layout/sweet-options.vue'
 import SweetApiList from './resources/sweet-api-list.vue'
+import SweetFileList from './resources/sweet-file-list.vue'
 import SweetPluginList from './resources/sweet-plugin-list.vue'
 import SweetDatasourceList from './resources/sweet-datasource-list.vue'
 import SweetScriptEditor from './editor/sweet-script-editor.vue'
@@ -62,6 +64,7 @@ export default {
     SweetHeader,
     SweetStatusBar,
     SweetApiList,
+    SweetFileList,
     SweetPluginList,
     SweetScriptEditor,
     SweetOptions,
@@ -73,7 +76,7 @@ export default {
   data() {
     return {
       loading: true,
-      toolbars: [{text: '接口', icon: 'ma-icon-api'}, {text: '插件', icon: 'ma-icon-plugin'}, {text: '数据源', icon: 'ma-icon-datasource'}],
+      toolbars: [{text: '接口', icon: 'ma-icon-api'}, {text: '插件', icon: 'ma-icon-plugin'}, {text: '数据源', icon: 'ma-icon-datasource'}, {text: '文件管理', icon: 'ma-icon-list'}],
       toolbarIndex: 0,
       toolboxWidth: 'auto', //工具条宽度
       themeStyle: {},
@@ -84,7 +87,8 @@ export default {
         Promise.all([
           this.$refs.apiList.initData(),
           this.$refs.datasourceList.initData(),
-          this.$refs.pluginList.initData()
+          this.$refs.pluginList.initData(),
+          this.$refs.fileList.initData(),
         ]).then(()=>{
           bus.$emit('login')
         })

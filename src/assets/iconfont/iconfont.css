@@ -254,3 +254,7 @@
 .ma-icon-plugin:before {
   content: "\efaf";
 }
+
+.ma-icon-file:before {
+  content: "\efb0";
+}
