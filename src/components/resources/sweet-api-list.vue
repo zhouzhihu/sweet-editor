@@ -208,7 +208,11 @@ export default {
         this.$set(element, 'opened', contants.DEFAULT_EXPAND)
         // 缓存一个name和path给后面使用
         element.tmpName = element.name.indexOf('/') === 0 ? element.name : '/' + element.name
-        element.tmpPath = element.path.indexOf('/') === 0 ? element.path : '/' + element.path
+        if ((element.path !== null)) {
+          element.tmpPath = element.path && element.path.indexOf('/') === 0 ? element.path : '/' + element.path
+        } else {
+          element.tmpPath = "";
+        }
       })
       // 2.把所有的接口列表放入分组的children
       this.listChildrenData.forEach((element, index) => {
@@ -263,7 +267,7 @@ export default {
           // 处理分组
           if (element.folder === true) {
             element.tmpName = (parentItem.tmpName + '/' + element.name).replace(new RegExp('(/)+', 'gm'), '/')
-            element.tmpPath = (parentItem.tmpPath + '/' + element.path).replace(new RegExp('(/)+', 'gm'), '/')
+            element.tmpPath = (parentItem.tmpPath + '/' + ((element.path && null !== element.path) ? element.path.replace(/\s/g,"") : "")).replace(new RegExp('(/)+', 'gm'), '/')
             this.$set(element, 'opened', folding !== true)
             if (element.children && element.children.length > 0) {
               buildHandle(element.children, element, level + 1)

@@ -105,7 +105,7 @@ export default {
           this.showLoading--
         })
       })
-      request.send(`/${contants.ESB_SERVICE_NAME}/connection/db/list`).success(data => {
+      request.send(`/${contants.ESB_SERVICE_NAME}/connection/list`).success(data => {
         data = data || []
         this.listChildrenData.push(...data.filter(it => it.id).map(it => {
           it._type = 'datasource';

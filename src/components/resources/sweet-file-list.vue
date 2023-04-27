@@ -410,7 +410,7 @@ export default {
     },
     // 下载文件
     download(item) {
-      request.send(`/${contants.ESB_SERVICE_NAME}/file/download`, {ids: item.fileId}, {
+      request.send(`/${contants.ESB_SERVICE_NAME}/file/download`, {fileIds: item.fileId}, {
           method: 'get',
           headers: {
             'Content-Type': 'application/json'
