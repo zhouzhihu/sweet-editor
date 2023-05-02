@@ -58,6 +58,20 @@
           <label>数据库</label>
           <sweet-input :value.sync="datasourceObj.database" placeholder="Redis数据库"/>
         </div>
+
+        <div class="ds-form" v-show="datasourceObj.type === 'es'">
+          <label>用户名</label>
+          <sweet-input :value.sync="datasourceObj.elasticUser" placeholder="ES用户名"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'es'">
+          <label>密码</label>
+          <sweet-input :value.sync="datasourceObj.elasticPassword" placeholder="ES密码"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'es'">
+          <label>主机名</label>
+          <sweet-input :value.sync="datasourceObj.hostNames" placeholder="ES主机地址"/>
+        </div>
+
         <div class="ds-form" v-show="datasourceObj.type === 'db'">
           <label>URL</label>
           <sweet-input :value.sync="datasourceObj.url" placeholder="请输入jdbcurl，如：jdbc:mysql://localhost"/>
@@ -66,7 +80,7 @@
           <label>用户名</label>
           <sweet-input :value.sync="datasourceObj.userName" placeholder="请输入数据库用户名"/>
         </div>
-        <div class="ds-form">
+        <div class="ds-form" v-show="datasourceObj.type === 'db' || datasourceObj.type === 'redis'">
           <label>密码</label>
           <sweet-input :value.sync="datasourceObj.password" type="password" placeholder="密码"/>
         </div>
@@ -127,6 +141,9 @@ export default {
         host: "",
         port: "",
         database: "",
+        elasticUser: "",
+        elasticPassword: "",
+        hostNames: "",
         url: "",
         userName: "",
         password: "",
@@ -152,7 +169,8 @@ export default {
       ].map(it => { return {text: it, value: it} }),
       types: [
         {text: '数据库', value: 'db'},
-        {text: 'Redis', value: 'redis'}
+        {text: 'Redis', value: 'redis'},
+        {text: 'Elasticsearch', value: 'es'}
       ],
       editor: null,
       // 是否展示loading
@@ -233,6 +251,9 @@ export default {
         host: this.datasourceObj.host,
         port: this.datasourceObj.port,
         database: this.datasourceObj.database,
+        elasticUser: this.datasourceObj.elasticUser,
+        elasticPassword: this.datasourceObj.elasticPassword,
+        hostNames: this.datasourceObj.hostNames,
         maxRows: this.datasourceObj.maxRows,
         dataSourceType: this.datasourceObj.dataSourceType,
         driverClassName: this.datasourceObj.driverClassName,
@@ -311,6 +332,9 @@ export default {
         host: "",
         port: "",
         database: "",
+        elasticUser: "",
+        elasticPassword: "",
+        hostNames: "",
         url: "",
         userName: "",
         password: "",
@@ -333,6 +357,9 @@ export default {
         delete temp.host
         delete temp.port
         delete temp.database
+        delete temp.elasticUser
+        delete temp.elasticPassword
+        delete temp.hostNames
         delete temp.maxRows
         delete temp.dataSourceType
         delete temp.driverClassName

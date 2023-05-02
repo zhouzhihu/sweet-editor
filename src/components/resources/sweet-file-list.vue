@@ -21,7 +21,7 @@
         <div
             :id="'sweet-file-list-' + item.id"
             :style="{ 'padding-left': 17 * item.level + 'px' }"
-            :title="(item.name || '') + '(' + (item.key || '') + ')'"
+            :title="(item.name || '') + '(' + (item.code || '') + ')'"
             @dblclick="children(item)"
             @contextmenu.prevent="e => folderRightClickHandle(e, item)"
             :class="item.selectRightItem ? 'ma-tree-item-header ma-tree-select' : 'ma-tree-item-header ma-tree-hover'"
@@ -35,13 +35,13 @@
         <div
             :id="'sweet-file-list-' + item.id"
             :style="{ 'padding-left': 17 * item.level + 'px' }"
-            :title="(item.name || '') + '(' + (item.key || '') + ')'"
+            :title="(item.name || '') + '(' + (item.code || '') + ')'"
             @contextmenu.prevent="e => fileRightClickHandle(e, item)"
             :class="item.selectRightItem ? 'ma-tree-item-header ma-tree-select' : 'ma-tree-item-header ma-tree-hover'"
         >
           <i class="ma-icon ma-icon-file"></i>
           <label>{{ item.name + "." + item.fileType }}</label>
-          <span>({{ item.key }})</span>
+          <span>({{ item.code }})</span>
         </div>
       </template>
     </sweet-tree>
@@ -52,8 +52,8 @@
         <label>名称：</label>
         <sweet-input placeholder="输入名称" style="width:100%" v-model="createFolderObj.name"/>
         <div style="height: 2px"></div>
-        <label v-show="createFolderObj.key && createFolderObj.key !== ''">关键字：</label>
-        <sweet-input placeholder="输入关键字" v-show="createFolderObj.key && createFolderObj.key !== ''" style="width:100%" v-model="createFolderObj.key"/>
+        <label v-show="createFolderObj.code && createFolderObj.code !== ''">关键字：</label>
+        <sweet-input placeholder="输入关键字" v-show="createFolderObj.code && createFolderObj.code !== ''" style="width:100%" v-model="createFolderObj.code"/>
       </template>
       <template #buttons>
         <button class="ma-button active" @click="createFolderAction(true)">{{ createFolderObj.id ? '修改' : '创建' }}</button>
@@ -65,7 +65,7 @@
         <label>文件：</label>
         <sweet-file ref="uploadFile" placeholder="未选择文件" />
         <div style="height: 2px"></div>
-        <sweet-input placeholder="关键字" style="width:100%" v-model="createFileObj.key"/>
+        <sweet-input placeholder="关键字" style="width:100%" v-model="createFileObj.code"/>
       </template>
       <template #buttons>
         <button class="ma-button active" @click="createFileAction(true)">上传</button>
@@ -109,13 +109,13 @@ export default {
         id: '',
         parentId: '',
         name: '',
-        key: ''
+        code: ''
       },
       createFileObj: {
         visible: false,
         id: '',
         parentId: '',
-        key: ''
+        code: ''
       }
     }
   },
@@ -167,7 +167,7 @@ export default {
       let findItem = (item) => {
         if (item.id === newItem.id) {
           item.name = newItem.name
-          item.key = newItem.key
+          item.code = newItem.code
           this.changeForceUpdate()
           return item
         }
@@ -381,7 +381,7 @@ export default {
     createFileAction(flag) {
       if (flag === true) {
         // 验证数据
-        if (!this.createFileObj.key) {
+        if (!this.createFileObj.code) {
           this.$magicAlert({content: '文件关键字不能为空'})
           return false
         }
@@ -390,7 +390,7 @@ export default {
           let formData = new FormData();
           formData.append('file', file, file.name)
           bus.$emit('status', `准备上传文件`)
-          request.send(`/${contants.ESB_SERVICE_NAME}/file/upload?parentId=${this.createFileObj.parentId}&key=${this.createFileObj.key}`, formData, {
+          request.send(`/${contants.ESB_SERVICE_NAME}/file/upload?parentId=${this.createFileObj.parentId}&code=${this.createFileObj.code}`, formData, {
             method: 'post',
             headers: {
               'Content-Type': 'multipart/form-data'
@@ -410,7 +410,7 @@ export default {
     },
     // 下载文件
     download(item) {
-      request.send(`/${contants.ESB_SERVICE_NAME}/file/download`, {fileIds: item.fileId}, {
+      request.send(`/${contants.ESB_SERVICE_NAME}/file/download`, {code: item.code}, {
           method: 'get',
           headers: {
             'Content-Type': 'application/json'
@@ -428,13 +428,13 @@ export default {
         var copyText = document.createElement('textarea')
         copyText.style = 'position:absolute;left:-99999999px'
         document.body.appendChild(copyText)
-        copyText.innerHTML = item.key
+        copyText.innerHTML = item.code
         copyText.readOnly = false
         copyText.select()
         document.execCommand('copy')
-        bus.$emit('status', `关键字「${item.key}」复制成功`)
+        bus.$emit('status', `关键字「${item.code}」复制成功`)
       } catch (e) {
-        this.$magicAlert({title: '复制关键字失败，请手动复制', content: item.key})
+        this.$magicAlert({title: '复制关键字失败，请手动复制', content: item.code})
         console.error(e)
       }
     },
@@ -463,7 +463,7 @@ export default {
         id: '',
         parentId: '',
         name: '',
-        key: ''
+        code: ''
       }
     },
     initCreateFileObj() {
@@ -471,7 +471,7 @@ export default {
         visible: false,
         id: '',
         parentId: '',
-        key: ''
+        code: ''
       }
     },
     // 强制触发子组件更新

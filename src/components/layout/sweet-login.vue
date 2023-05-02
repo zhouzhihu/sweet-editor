@@ -105,6 +105,8 @@ export default {
             })
           }
         })
+      } else {
+        this.doLogin()
       }
     },
     doLogin() {
