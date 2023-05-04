@@ -46,6 +46,7 @@
           <label>Key</label>
           <sweet-input :value.sync="datasourceObj.key" placeholder="数据库key，后续代码中使用"/>
         </div>
+
         <div class="ds-form" v-show="datasourceObj.type === 'redis'">
           <label>Host</label>
           <sweet-input :value.sync="datasourceObj.host" placeholder="Redis主机地址"/>
@@ -96,6 +97,28 @@
           <label>maxRows</label>
           <sweet-input :value.sync="datasourceObj.maxRows" placeholder="最多返回条数，-1未不限制"/>
         </div>
+        
+        <div class="ds-form" v-show="datasourceObj.type === 'wechat'">
+          <label>CorpId</label>
+          <sweet-input :value.sync="datasourceObj.corpId" placeholder="企业微信的corpId"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'wechat'">
+          <label>AgentId</label>
+          <sweet-input :value.sync="datasourceObj.agentId" placeholder="企业微信应用的AgentId"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'wechat'">
+          <label>Secret</label>
+          <sweet-input :value.sync="datasourceObj.secret" placeholder="企业微信应用的Secret"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'wechat'">
+          <label>Token</label>
+          <sweet-input :value.sync="datasourceObj.token" placeholder="应用中的 “接受消息” 部分的 “接收消息服务器配置” 里的Token值"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'wechat'">
+          <label>AesKey</label>
+          <sweet-input :value.sync="datasourceObj.aesKey" placeholder="应用中的 “接受消息” 部分的 “接收消息服务器配置” 里的EncodingAESKey值"/>
+        </div>
+
         <div class="ds-form">
           <label>其它配置</label>
           <div ref="editor" class="ma-editor" style="width: 100%;height:150px"></div>
@@ -138,18 +161,27 @@ export default {
         type: "",
         name: "",
         key: "",
+        // redis属性
         host: "",
         port: "",
         database: "",
+        // es属性
         elasticUser: "",
         elasticPassword: "",
         hostNames: "",
+        // db属性
         url: "",
         userName: "",
         password: "",
         driverClassName: "",
         maxRows: "-1",
-        dataSourceType: ""
+        dataSourceType: "",
+        // wechat属性
+        corpId: "",
+        agentId: "",
+        secret: "",
+        token: "",
+        aesKey: ""
       },
       drivers: [
           'com.mysql.jdbc.Driver',
@@ -170,7 +202,8 @@ export default {
       types: [
         {text: '数据库', value: 'db'},
         {text: 'Redis', value: 'redis'},
-        {text: 'Elasticsearch', value: 'es'}
+        {text: 'Elasticsearch', value: 'es'},
+        {text: '企业微信', value: 'wechat'}
       ],
       editor: null,
       // 是否展示loading
@@ -268,6 +301,11 @@ export default {
         userName: this.datasourceObj.userName,
         password: this.datasourceObj.password,
         url: this.datasourceObj.url,
+        corpId: this.datasourceObj.corpId,
+        agentId: this.datasourceObj.agentId,
+        secret: this.datasourceObj.secret,
+        token: this.datasourceObj.token,
+        aesKey: this.datasourceObj.aesKey,
       }
       let value = this.editor.getValue();
       let json = {};
@@ -347,7 +385,12 @@ export default {
         userName: "",
         password: "",
         maxRows: "-1",
-        dataSourceType: ""
+        dataSourceType: "",
+        corpId: "",
+        agentId: "",
+        secret: "",
+        token: "",
+        aesKey: ""
       }
     },
     toogleDialog(show,clear){
@@ -374,6 +417,11 @@ export default {
         delete temp.userName
         delete temp.password
         delete temp.url
+        delete temp.corpId
+        delete temp.agentId
+        delete temp.secret
+        delete temp.token
+        delete temp.aesKey
         if(!this.editor){
           this.editor = monaco.editor.create(this.$refs.editor, {
             minimap: {
