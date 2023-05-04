@@ -258,9 +258,18 @@ export default {
           },
           {
             label: '刷新',
+            divided: true,
             icon: 'ma-icon-refresh',
             onClick: () => {
               this.initData()
+            }
+          },
+          {
+            label: '复制ID',
+            divided: true,
+            icon: 'ma-icon-refresh',
+            onClick: () => {
+              this.copyIdToClipboard(item)
             }
           }
         ],
@@ -435,6 +444,21 @@ export default {
         bus.$emit('status', `关键字「${item.code}」复制成功`)
       } catch (e) {
         this.$magicAlert({title: '复制关键字失败，请手动复制', content: item.code})
+        console.error(e)
+      }
+    },
+    copyIdToClipboard(item) {
+      try {
+        var copyText = document.createElement('textarea')
+        copyText.style = 'position:absolute;left:-99999999px'
+        document.body.appendChild(copyText)
+        copyText.innerHTML = item.id
+        copyText.readOnly = false
+        copyText.select()
+        document.execCommand('copy')
+        bus.$emit('status', `关键字「${item.id}」复制成功`)
+      } catch (e) {
+        this.$magicAlert({title: '复制关键字失败，请手动复制', content: item.id})
         console.error(e)
       }
     },

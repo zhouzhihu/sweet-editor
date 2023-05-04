@@ -202,7 +202,15 @@ export default {
           },{
             label : '删除数据源',
             icon: 'ma-icon-delete',
+            divided: true,
             onClick: ()=>this.deleteDataSource(item)
+          },
+          {
+            label: '复制KEY',
+            icon: 'ma-icon-copy',
+            onClick: () => {
+              this.copyKeyToClipboard(item)
+            }
           }],
           event,
           zIndex: 9999
@@ -406,6 +414,22 @@ export default {
           })
         }
       })
+    },
+    // 复制关键字到剪贴板
+    copyKeyToClipboard(item) {
+      try {
+        var copyText = document.createElement('textarea')
+        copyText.style = 'position:absolute;left:-99999999px'
+        document.body.appendChild(copyText)
+        copyText.innerHTML = item.key
+        copyText.readOnly = false
+        copyText.select()
+        document.execCommand('copy')
+        bus.$emit('status', `关键字「${item.key}」复制成功`)
+      } catch (e) {
+        this.$magicAlert({title: '复制关键字失败，请手动复制', content: item.key})
+        console.error(e)
+      }
     }
   },
   mounted() {
