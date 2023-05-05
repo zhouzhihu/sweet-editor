@@ -110,12 +110,14 @@ export default {
       }
     },
     doLogin() {
-      request.send(`/${this.authServiceName}/login/token`, {
+      contants.EGD_HEADER_TENANT_VALUE = this.egdTenant
+      request.send(`${this.baseUrl}/${this.authServiceName}/login/token`, {
         username: this.username,
         password: this.encrypt ? encryptStr(this.publicKey, this.password) : this.password
       }).success((res, response) => {
         if (res) {
           bus.$emit('status', '登录成功')
+          request.setBaseURL(this.baseUrl)
           contants.HEADER_SWEET_TOKEN_VALUE = res.access_token;
           store.set(contants.HEADER_SWEET_TOKEN, contants.HEADER_SWEET_TOKEN_VALUE);
           contants.BASE_URL = this.baseUrl
@@ -126,7 +128,7 @@ export default {
           store.set(contants.AUTH_SERVICE_NAME_STORE, this.authServiceName)
           contants.WEBSOCKET_SERVER = this.websocketUrl
           store.set(contants.WEBSOCKET_SERVER_STORE, this.websocketUrl)
-          contants.EGD_HEADER_VERSION_VALUE = this.egdTenant
+          contants.EGD_HEADER_TENANT_VALUE = this.egdTenant
           store.set(contants.EGD_HEADER_TENANT_NAME, this.egdTenant)
           contants.EGD_HEADER_VERSION_VALUE = this.egdVersion
           store.set(contants.EGD_HEADER_VERSION_NAME, this.egdVersion)
