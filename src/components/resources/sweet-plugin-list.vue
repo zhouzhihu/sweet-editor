@@ -104,8 +104,13 @@ export default {
             onClick: ()=>this.pluginUnload(item)
           },{
             label : '删除插件',
+            divided: true,
             icon: 'ma-icon-delete',
             onClick: ()=>this.pluginDelete(item)
+          },{
+            label : '复制ID',
+            icon: 'ma-icon-copy',
+            onClick: ()=>this.copyIdToClipboard(item)
           }],
           event,
           zIndex: 9999
@@ -184,6 +189,21 @@ export default {
           })
         }
       })
+    },
+    copyIdToClipboard(item) {
+      try {
+        var copyText = document.createElement('textarea')
+        copyText.style = 'position:absolute;left:-99999999px'
+        document.body.appendChild(copyText)
+        copyText.innerHTML = item.pluginId
+        copyText.readOnly = false
+        copyText.select()
+        document.execCommand('copy')
+        bus.$emit('status', `插件ID「${item.pluginId}」复制成功`)
+      } catch (e) {
+        this.$magicAlert({title: '复制插件ID失败，请手动复制', content: item.pluginId})
+        console.error(e)
+      }
     },
     // 加载插件
     pluginLoad(item) {

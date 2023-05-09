@@ -267,7 +267,7 @@ export default {
           {
             label: '复制ID',
             divided: true,
-            icon: 'ma-icon-refresh',
+            icon: 'ma-icon-copy',
             onClick: () => {
               this.copyIdToClipboard(item)
             }

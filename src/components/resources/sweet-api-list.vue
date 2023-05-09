@@ -389,22 +389,22 @@ export default {
               this.deleteGroupAction(item)
             }
           },
-          {
-            label: '导出',
-            icon: 'ma-icon-download',
-            onClick: () => {
-              bus.$emit('status', `准备导出接口分组「${item.name}」相关接口`)
-              request.send(`/${contants.ESB_SERVICE_NAME}/download?groupId=${item.id}`,null,{
-                headers: {
-                  'Content-Type': 'application/json'
-                },
-                responseType: 'blob'
-              }).success(blob => {
-                downloadFile(blob,`${item.name}.zip`)
-                bus.$emit('status', `接口分组「${item.name}」相关接口已导出`)
-              })
-            }
-          }
+          // {
+          //   label: '导出',
+          //   icon: 'ma-icon-download',
+          //   onClick: () => {
+          //     bus.$emit('status', `准备导出接口分组「${item.name}」相关接口`)
+          //     request.send(`/${contants.ESB_SERVICE_NAME}/download?groupId=${item.id}`,null,{
+          //       headers: {
+          //         'Content-Type': 'application/json'
+          //       },
+          //       responseType: 'blob'
+          //     }).success(blob => {
+          //       downloadFile(blob,`${item.name}.zip`)
+          //       bus.$emit('status', `接口分组「${item.name}」相关接口已导出`)
+          //     })
+          //   }
+          // }
         ],
         event,
         zIndex: 9999,
@@ -455,23 +455,23 @@ export default {
               this.copyPathToClipboard(item, true)
             }
           },
-          {
-            label: `${item.lock === '1' ? '解锁' : '锁定'}`,
-            icon: `ma-icon-${item.lock === '1' ? 'unlock' : 'lock'}`,
-            onClick: () => {
-              let action = item.lock === '1' ? '解锁接口' : '锁定接口';
-              request.send(item.lock === '1' ? `/${contants.ESB_SERVICE_NAME}/unlock` : `/${contants.ESB_SERVICE_NAME}/lock`, {id: item.id}).success(data => {
-                if (data) {
-                  bus.$emit('status', `${action}「${item.name}(${item.path})」`)
-                  bus.$emit('report', `api_${item.lock === '1' ? 'unlock' : 'lock'}`)
-                  item['lock'] = item.lock === '1' ? '0' : '1';
-                  this.changeForceUpdate()
-                } else {
-                  this.$magicAlert({content: `${action}失败`})
-                }
-              })
-            }
-          },
+          // {
+          //   label: `${item.lock === '1' ? '解锁' : '锁定'}`,
+          //   icon: `ma-icon-${item.lock === '1' ? 'unlock' : 'lock'}`,
+          //   onClick: () => {
+          //     let action = item.lock === '1' ? '解锁接口' : '锁定接口';
+          //     request.send(item.lock === '1' ? `/${contants.ESB_SERVICE_NAME}/unlock` : `/${contants.ESB_SERVICE_NAME}/lock`, {id: item.id}).success(data => {
+          //       if (data) {
+          //         bus.$emit('status', `${action}「${item.name}(${item.path})」`)
+          //         bus.$emit('report', `api_${item.lock === '1' ? 'unlock' : 'lock'}`)
+          //         item['lock'] = item.lock === '1' ? '0' : '1';
+          //         this.changeForceUpdate()
+          //       } else {
+          //         this.$magicAlert({content: `${action}失败`})
+          //       }
+          //     })
+          //   }
+          // },
           {
             label: '刷新接口',
             icon: 'ma-icon-refresh',
