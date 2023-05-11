@@ -1,5 +1,9 @@
 ## 访问`Sweet-API`管理界面
-访问 [http://10.1.11.151](http://10.1.11.151)即可看到`Sweet-API`界面  
+访问 [http://10.1.10.179/api/](http://10.1.10.179/api/)
+
+> 登录帐号：admin     密码：wiki2012
+
+即可看到`Sweet-API`界面  
 
 ![登录界面](../_media/quick/login.png ':size=60%')  
 
