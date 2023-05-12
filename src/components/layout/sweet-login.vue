@@ -75,7 +75,7 @@ export default {
       websocketUrl: '',
       egdVersion: '',
       egdTenant: '',
-      encrypt: true,
+      encrypt: false,
       publicKey: ''
     }
   },
