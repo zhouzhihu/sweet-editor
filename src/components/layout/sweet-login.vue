@@ -93,7 +93,7 @@ export default {
     },
     login() {
       if (this.encrypt) {
-        request.send(`/${this.authServiceName}/publicKey`, {}, {method: 'GET'}).success((res, response) => {
+        request.send(`${this.baseUrl}/${this.authServiceName}/publicKey`, {}, {method: 'GET'}).success((res, response) => {
           if (res) {
             this.publicKey = res.publicKey
             this.doLogin()
