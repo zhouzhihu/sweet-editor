@@ -32,7 +32,7 @@
       </div>
       <div class="no-data" v-show="!showLoading && (!datasources || datasources.length === 0)">无数据</div>
     </div>
-    <magic-dialog width="450px" height="470px" v-model="showDialog" :title="datasourceObj.id !== '-1' ? '修改数据源:' + datasourceObj.name : '创建数据源'" align="right" @onClose="toogleDialog(false)">
+    <magic-dialog width="450px" :height="datasourceObj.type === 'mq' ? '555px' : '470px'" v-model="showDialog" :title="datasourceObj.id !== '-1' ? '修改数据源:' + datasourceObj.name : '创建数据源'" align="right" @onClose="toogleDialog(false)">
       <template #content>
         <div class="ds-form">
           <label>类型</label>
@@ -47,11 +47,11 @@
           <sweet-input :value.sync="datasourceObj.key" placeholder="数据库key，后续代码中使用"/>
         </div>
 
-        <div class="ds-form" v-show="datasourceObj.type === 'redis'">
+        <div class="ds-form" v-show="datasourceObj.type === 'redis' || datasourceObj.type === 'mq'">
           <label>Host</label>
           <sweet-input :value.sync="datasourceObj.host" placeholder="Redis主机地址"/>
         </div>
-        <div class="ds-form" v-show="datasourceObj.type === 'redis'">
+        <div class="ds-form" v-show="datasourceObj.type === 'redis' || datasourceObj.type === 'mq'">
           <label>端口</label>
           <sweet-input :value.sync="datasourceObj.port" placeholder="Redis端口"/>
         </div>
@@ -81,7 +81,11 @@
           <label>用户名</label>
           <sweet-input :value.sync="datasourceObj.userName" placeholder="请输入数据库用户名"/>
         </div>
-        <div class="ds-form" v-show="datasourceObj.type === 'db' || datasourceObj.type === 'redis'">
+        <div class="ds-form" v-show="datasourceObj.type === 'mq'">
+          <label>用户名</label>
+          <sweet-input :value.sync="datasourceObj.username" placeholder="请输入MQ用户名"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'db' || datasourceObj.type === 'redis' || datasourceObj.type === 'mq'">
           <label>密码</label>
           <sweet-input :value.sync="datasourceObj.password" type="password" placeholder="密码"/>
         </div>
@@ -117,6 +121,27 @@
         <div class="ds-form" v-show="datasourceObj.type === 'wechat'">
           <label>AesKey</label>
           <sweet-input :value.sync="datasourceObj.aesKey" placeholder="应用中的 “接受消息” 部分的 “接收消息服务器配置” 里的EncodingAESKey值"/>
+        </div>
+
+        <div class="ds-form" v-show="datasourceObj.type === 'mq'">
+          <label>虚拟主机</label>
+          <sweet-input :value.sync="datasourceObj.virtualHost" placeholder="请输入虚拟主机"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'mq'">
+          <label>消息配置</label>
+          <sweet-select :inputable="false" :border="true" :value.sync="datasourceObj.publisherConfirmType" :options="publisherConfirmTypes"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'mq'">
+          <label>是否返回</label>
+          <sweet-select :inputable="false" :border="true" :value.sync="datasourceObj.publisherReturns" :options="booleanTypes"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'mq'">
+          <label>强行退回</label>
+          <sweet-select :inputable="false" :border="true" :value.sync="datasourceObj.mandatory" :options="booleanTypes"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'mq'">
+          <label>消息确认</label>
+          <sweet-select :inputable="false" :border="true" :value.sync="datasourceObj.acknowledgeMode" :options="acknowledgeModes"/>
         </div>
 
         <div class="ds-form">
@@ -181,7 +206,14 @@ export default {
         agentId: "",
         secret: "",
         token: "",
-        aesKey: ""
+        aesKey: "",
+        // mq属性
+        username: "",
+        virtualHost: "",
+        publisherConfirmType: "CORRELATED",
+        publisherReturns: 1,
+        mandatory: 1,
+        acknowledgeMode: "MANUAL",
       },
       drivers: [
           'com.mysql.jdbc.Driver',
@@ -199,11 +231,26 @@ export default {
           'org.apache.commons.dbcp2.BasicDataSource',
           ...contants.DATASOURCE_TYPES
       ].map(it => { return {text: it, value: it} }),
+      publisherConfirmTypes: [
+        {text: "禁用发布确认模式", value: "NONE"},
+        {text: "消息成功到达Broker后触发ConfirmCalllBack回调", value: "CORRELATED"},
+        {text: "如果消息成功到达Broker后一样会触发", value: "SIMPLE"},
+      ].map(it => { return {text: it.text, value: it.value} }),
+      booleanTypes: [
+        {text: "是", value: 1},
+        {text: "否", value: 0},
+      ].map(it => {return {text: it.text, value: it.value} }),
+      acknowledgeModes: [
+        {text: "无应答模式", value: "NONE"},
+        {text: "自动应答模式", value: "AUTO"},
+        {text: "手动模式", value: "MANUAL"},
+      ].map(it => {return {text: it.text, value: it.value} }),
       types: [
         {text: '数据库', value: 'db'},
         {text: 'Redis', value: 'redis'},
         {text: 'Elasticsearch', value: 'es'},
-        {text: '企业微信', value: 'wechat'}
+        {text: '企业微信', value: 'wechat'},
+        {text: 'RabbitMQ', value: 'mq'},
       ],
       editor: null,
       // 是否展示loading
@@ -306,6 +353,12 @@ export default {
         secret: this.datasourceObj.secret,
         token: this.datasourceObj.token,
         aesKey: this.datasourceObj.aesKey,
+        username: this.datasourceObj.username,
+        virtualHost: this.datasourceObj.virtualHost,
+        publisherConfirmType: this.datasourceObj.publisherConfirmType,
+        publisherReturns: this.datasourceObj.publisherReturns,
+        mandatory: this.datasourceObj.mandatory,
+        acknowledgeMode: this.datasourceObj.acknowledgeMode,
       }
       let value = this.editor.getValue();
       let json = {};
@@ -390,7 +443,13 @@ export default {
         agentId: "",
         secret: "",
         token: "",
-        aesKey: ""
+        aesKey: "",
+        username: "",
+        virtualHost: "",
+        publisherConfirmType: "CORRELATED",
+        publisherReturns: 1,
+        mandatory: 1,
+        acknowledgeMode: "MANUAL",
       }
     },
     toogleDialog(show,clear){
@@ -422,6 +481,12 @@ export default {
         delete temp.secret
         delete temp.token
         delete temp.aesKey
+        delete temp.username
+        delete temp.virtualHost
+        delete temp.publisherConfirmType
+        delete temp.publisherReturns
+        delete temp.mandatory
+        delete temp.acknowledgeMode
         if(!this.editor){
           this.editor = monaco.editor.create(this.$refs.editor, {
             minimap: {

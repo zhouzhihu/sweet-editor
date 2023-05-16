@@ -3,27 +3,30 @@ import * as monaco from 'monaco-editor'
 async function completionScript(suggestions, line) {
     if(line.endsWith(".")){
         let command = line.substring(0, line.indexOf("."))
-        console.log(eval("dbSuggestions." + command + ".table"))
-        suggestions.push(eval("dbSuggestions." + command + ".table"))
+        console.log(command)
+        console.log(eval("defSuggestions." + command + ".table"))
+        suggestions.push(eval("defSuggestions." + command + ".table"))
     }
 }
 
 const quickSuggestions = [
     ['bre', 'break;', '跳出循环'],
     ['con', 'continue;', '继续循环'],
-    ['imp', 'import $1', '导入'],
     ['if', 'if (${1:condition}){\r\n\t$2\r\n}', '判断'],
     ['ife', 'if (${1:condition}) {\r\n\t$2\r\n} else { \r\n\t$3\r\n}', '判断'],
-    ['for', 'for (item in ${1:collection}) {\r\n\t$2\r\n}', '循环集合'],
-    ['exit', 'exit ${1:code}, ${2:message};', '退出'],
-    ['logi', 'log.info($1);', 'info日志'],
-    ['logd', 'log.debug($1);', 'debug日志'],
-    ['loge', 'log.error($1);', 'error日志'],
-    ['logw', 'log.warn($1);', 'warn日志'],
-    ['ass', 'assert ${1:condition} : ${2:code}, ${3:message}', '校验参数']
+    ['fori', 'for (item in ${1:collection}) {\r\n\t$2\r\n}', 'for...in循环集合'],
+    ['forof', 'for (let item of ${1:collection}) {\r\n\t$2\r\n}', 'for...of循环集合'],
+    ['exit', 'return this.request.exit(${1:code}, ${2:message});', '退出'],
+    ['logi', 'this.log.info($1);', 'info日志'],
+    ['logd', 'this.log.debug($1);', 'debug日志'],
+    ['loge', 'this.log.error($1);', 'error日志'],
+    ['logw', 'this.log.warn($1);', 'warn日志']
 ]
 
-const dbSuggestions = {
+const keyWord = []
+
+const defSuggestions = {
+    roots: ["request", "response", "header", "path", "body", "session", "cookie", "context", "entity", "log", "db", "userService"],
     db: {
         methods: [
             {
@@ -126,17 +129,9 @@ const CompletionItemProvider = {
                 range
             }
         });
-        if (line.endsWith("::")) {
-            suggestions = ['int', 'long', 'date', 'string', 'short', 'byte', 'float', 'double', 'json','stringify', 'sql'].map(it => {
-                return {
-                    label: it,
-                    detail: `转换为${it === 'stringify' ? 'json字符串': it === 'sql' ? 'sql参数类型': it}`,
-                    insertText: it,
-                    kind: monaco.languages.CompletionItemKind.TypeParameter,
-                    insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet
-                }
-            })
-        }
+        // if (line.length > 1) {
+        //     await completionScript(suggestions, line)
+        // }
         return { suggestions, incomplete }
     },
     triggerCharacters: ['.', ':']
