@@ -13,6 +13,9 @@
           <div class="ma-tree-toolbar-btn" title="刷新数据源" @click="initData()">
             <i class="ma-icon ma-icon-refresh"></i>
           </div>
+          <div class="ma-tree-toolbar-btn" title="刷新缓存" @click="sync()">
+            <i class="ma-icon ma-icon-history"></i>
+          </div>
         </div>
       </div>
       <ul v-show="!showLoading">
@@ -311,6 +314,14 @@ export default {
           }, 500)
           bus.$emit('status', '数据源初始化完毕')
           resolve()
+        })
+      })
+    },
+    sync() {
+      bus.$emit('status', '正在刷新数据源缓存')
+      return new Promise((resolve) => {
+        request.send(`/${contants.ESB_SERVICE_NAME}/connection/sync`, [], {method: 'GET'}).success(data => {
+          bus.$emit('status', '数据源缓存刷新完毕')
         })
       })
     },

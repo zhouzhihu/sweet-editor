@@ -14,6 +14,9 @@
         <div class="ma-tree-toolbar-btn" title="折叠" @click="rebuildTree(true)">
           <i class="ma-icon ma-icon-folding"></i>
         </div>
+        <div class="ma-tree-toolbar-btn" title="刷新缓存" @click="sync()">
+          <i class="ma-icon ma-icon-history"></i>
+        </div>
         <div v-show="treeSort === false" class="ma-tree-toolbar-btn" title="当前为字母降序" @click="treeSortHandle()">
           <i class="ma-icon ma-icon-descending"></i>
         </div>
@@ -185,6 +188,14 @@ export default {
             bus.$emit('status', '接口信息加载完毕')
             resolve()
           })
+        })
+      })
+    },
+    sync() {
+      bus.$emit('status', '正在刷新接口缓存')
+      return new Promise((resolve) => {
+        request.send(`/${contants.ESB_SERVICE_NAME}/api/sync`, [], {method: 'GET'}).success(data => {
+          bus.$emit('status', '接口缓存刷新完毕')
         })
       })
     },
