@@ -32,6 +32,12 @@ request.getFile(name);
 request.getFiles(name);
 
 /**
+ * 获取自定义请求头
+ * @returns Map<String, String> 请求头集合
+ */
+request.getEgdHeader();
+
+/**
  * 获取提交的数组参数
  * @param {string} name 参数名称
  * @returns {List<String>} 参数值

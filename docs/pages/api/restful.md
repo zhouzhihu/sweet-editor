@@ -20,6 +20,14 @@ this.RESTful.connect(url);
 this.RESTful.connect(key, url);
 
 /**
+ * 入参：serviceName : String 服务名
+ * 入参：path : String 路径
+ * 返回值：this
+ * 函数说明：本地服务调用
+ */
+this.RESTful.connectService(serviceName, path)
+
+/**
  * 入参：method : String 请求方法 GET|HEAD|POST|PUT|PATCH|DELETE|OPTIONS|TRACE
  * 返回值：this
  * 函数说明：设置请求方法，默认GET
@@ -47,6 +55,13 @@ this.RESTful.body(body);
  * 函数说明：设置header
  */
 this.RESTful.header(key, value);
+
+/**
+ * 入参：values : Map<String, Object> header值集合
+ * 返回值：this
+ * 函数说明：批量设置header
+ */
+this.RESTful.header(Map<String, Object> values);
 
 /**
  * 入参：key : String 参数名

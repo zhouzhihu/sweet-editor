@@ -1,7 +1,7 @@
 
 * 平台集成
-
   * [上下文](/pages/platform/)
+  * [RESTful调用](/pages/platform/restful.md)
   * [用户管理](/pages/platform/user.md)
   * [组织管理](/pages/platform/ouinfo.md)
   * [岗位管理](/pages/platform/group.md)
