@@ -100,6 +100,12 @@ this.RESTful.data(values);
 this.RESTful.expectBytes();
 
 /**
+ * 返回值：this
+ * 函数说明：设置返回值为`JSONObject`
+ */
+this.RESTful.expectJson();
+
+/**
  * 返回值：ResponseEntity<?>
  * 函数说明："发送`GET`请求"，用于设置参数后调用
  */
