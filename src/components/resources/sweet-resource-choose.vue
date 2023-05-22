@@ -129,8 +129,8 @@ export default {
         element.folder = true
         this.$set(element, 'opened', contants.DEFAULT_EXPAND)
         // 缓存一个name和path给后面使用
-        element.tmpName = element.name.indexOf('/') === 0 ? element.name : '/' + element.name
-        element.tmpPath = element.path.indexOf('/') === 0 ? element.path : '/' + element.path
+        element.tmpName = element.name && element.name.indexOf('/') === 0 ? element.name : '/' + element.name
+        element.tmpPath = element.path && element.path.indexOf('/') === 0 ? element.path : '/' + element.path
       })
       // 2.把所有的接口列表放入分组的children
       this.listChildrenData.forEach((element, index) => {
