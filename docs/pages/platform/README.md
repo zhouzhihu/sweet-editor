@@ -80,8 +80,8 @@ this.context.unitFullCode;
 this.context.unitFullName;
 
 /**
- * 入参：modelCode:String 模块编码
- * 入参：dataPriviCode:String 数据权限
+ * 入参：modelCode:String 资源编码
+ * 入参：dataPriviCode:String 权限编码
  * 返回值：Boolean
  * 函数说明：判断当前用户是否拥有指定数据权限
  */
