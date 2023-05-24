@@ -1,1 +1,24 @@
-# 更新日志
+# 更新日志  <!-- {docsify-ignore-all} -->
+
+## [v1.0.0] 2023.05.24
+***
+
+* 增加`ExcelModule`插件，集成EasyExcel实现Excel流式导入、流式导出等功能；
+
+* [RESTfulModule](/pages/api/restful) 添加`expectJson()`方法，用于指定请求接口`响应类型(responseType)`为JSONObject，默认为String；
+
+* [RESTfulModule](/pages/api/restful) 添加`connectService(serviceName, path)`直接调用本地微服务接口，实例参考：[本地微服务调用](/pages/platform/restful)；
+
+* [RESTfulModule](/pages/api/restful) 添加`header(Map<String, Object> values)`方法批量设置请求头；
+
+* [RequestModule](/pages/api/request) 添加`getEgdHeader`方法，用于获取自定义请求头集合；
+
+*  `接口`和`数据源`界面增加缓存刷新按钮，用于刷新后端的API和DataSource缓存；
+
+* `编辑器`添加简单语法提示:`bre`、`con`、`if`、`ife`、`fori`、`forof`、`exit`、`logi`、`logd`、`loge`、`logw`；
+
+* 增加[ES6常用语法](/pages/script/syntax)指导文档；
+
+* 修复`登录`时`网关地址`修改无效问题；
+
+* 修复`导出`功能，当API路径为空时无法显示问题；

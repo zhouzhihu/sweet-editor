@@ -30,3 +30,4 @@
   * [ElasticSearch插件](/pages/plugin/es.md)
   * [Wechat插件](/pages/plugin/wechat.md)
   * [RESTful插件](/pages/plugin/restful.md)
+  * [Excel插件](/pages/plugin/excel.md)

@@ -16,4 +16,4 @@
   * [Elasticsearch插件](/pages/api/es.md)
   * [Wechat插件](/pages/api/wechat.md)
   * [RESTful插件](/pages/api/restful.md)
-  <!-- * [Excel插件](/pages/api/excel.md) -->
+  * [Excel插件](/pages/api/excel.md)
