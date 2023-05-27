@@ -24,6 +24,7 @@ import SweetLog from './sweet-log.vue'
 import SweetSettings from './sweet-settings.vue'
 import SweetTodo from './sweet-todo.vue'
 import SweetEvent from './sweet-event.vue'
+import SweetActuator from './sweet-actuator.vue'
 import contants from '@/scripts/contants.js'
 import bus from '@/scripts/bus.js'
 import request from '@/api/request.js'
@@ -40,7 +41,8 @@ export default {
       tabs: [],
       apiTabs: [
         {id: 'request', name: '接口信息', icon: 'parameter', component: SweetRequest},
-        {id: 'result', name: '执行结果', icon: 'run', component: SweetRun}
+        {id: 'result', name: '执行结果', icon: 'run', component: SweetRun},
+        {id: 'actuator', name: '执行器', icon: 'step-over', component: SweetActuator}
       ],
       apiGroupTabs : [
         {id: 'group', name: '分组信息', icon: 'parameter', component: SweetGroup}
