@@ -103,7 +103,6 @@ export default {
         entitys.push(JSON.stringify({...item, ...JSON.parse(item.config)}))
       }
       if (entitys.length > 0) {
-        console.log(entitys);
         request.send(`/${contants.ESB_SERVICE_NAME}/apiActuator/save`,JSON.stringify(entitys),{
           method: 'post',
           headers: {
@@ -123,6 +122,9 @@ export default {
     },
     removeRow() {
       let item = this.actuators[this.actuatorIndex];
+      if (null !== item && "-1" === item.id) {
+        return this._removeRow()
+      }
       bus.$emit('status', `准备删除执行器「${item.name}(${item.key})」`)
       this.$magicConfirm({
         title: '删除执行器',
@@ -131,22 +133,23 @@ export default {
           request.send(`/${contants.ESB_SERVICE_NAME}/apiActuator/delete`, {id: item.id}).success(data => {
             if (data) {
               bus.$emit('status', `执行器「${item.name}(${item.key})」已删除`)
-              this.actuators.splice(this.actuatorIndex, 1)
-              if (this.actuators.length == 0) {
-                this.actuatorIndex = 0
-                this.addRow()
-              } else if (this.actuators.length <= this.actuatorIndex) {
-                this.actuatorIndex = this.actuators.length - 1
-              }
+              this._removeRow()
             } else {
               this.$magicAlert({content: '删除失败'})
             }
           })
         }
       })
-      
-
       this.$forceUpdate()
+    },
+    _removeRow() {
+      this.actuators.splice(this.actuatorIndex, 1)
+      if (this.actuators.length == 0) {
+        this.actuatorIndex = 0
+        this.addRow()
+      } else if (this.actuators.length <= this.actuatorIndex) {
+        this.actuatorIndex = this.actuators.length - 1
+      }
     }
   },
   watch: {
