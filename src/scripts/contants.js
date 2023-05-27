@@ -3,13 +3,13 @@ let MAGIC_API_VERSION = 'V' + MAGIC_API_VERSION_TEXT.replace(/\./g, '_')
 
 const contants = {
   // 基础路径（网关地址）
-  BASE_URL: 'http://10.1.10.212/ky3hprod',
+  BASE_URL: 'http://10.1.10.184:30426',
   BASE_URL_STORE: 'Sweet-Base-URL',
   // ESB服务名
   ESB_SERVICE_NAME: 'egrand-esb',
   ESB_SERVICE_NAME_STORE: 'Sweet-ESB-Service',
   // 认证服务名称
-  AUTH_SERVICE_NAME: 'egrand-cloud-ky3h-auth',
+  AUTH_SERVICE_NAME: 'egrand-cloud-yuncang-auth',
   AUTH_SERVICE_NAME_STORE: 'Sweet-Auth-Service',
   // WebSocket服务地址
   WEBSOCKET_SERVER: 'http://10.1.10.174:31605',
@@ -20,7 +20,7 @@ const contants = {
   EGD_HEADER_VERSION_VALUE: '',
   // EGD_HEADER_VERSION_VALUE: 'zzh',
   EGD_HEADER_TENANT_NAME: 'x-tenant-header',
-  EGD_HEADER_TENANT_VALUE: '',
+  EGD_HEADER_TENANT_VALUE: 'lyffp',
   // 是否自动保存
   AUTO_SAVE: true,
   DECORATION_TIMEOUT: 10000,
