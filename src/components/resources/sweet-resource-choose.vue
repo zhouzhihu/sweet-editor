@@ -88,7 +88,7 @@ export default {
       request.send(`/${contants.ESB_SERVICE_NAME}/api/list/folder`, [], {method: 'GET'}).success(data => {
         data = data || []
         this.listGroupData.push(...data.map(it => {
-          it.parentId = it.parentId === 0 || null === it.parentId ? 'api' : it.parentId;
+          it.parentId = it.parentId === 0 || null === it.parentId || undefined === it.parentId ? 'api' : it.parentId;
           it.selected = false;
           it.checkedHalf = false;
           it._type = 'group';
