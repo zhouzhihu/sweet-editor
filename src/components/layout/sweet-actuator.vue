@@ -110,6 +110,7 @@ export default {
           },
           transformRequest: []
         }).success(dsId => {
+          this.$magicAlert({content: '执行器保存成功'})
           bus.$emit('status', `执行器保存成功`)
           this.initData();
         })
@@ -122,7 +123,9 @@ export default {
     },
     removeRow() {
       let item = this.actuators[this.actuatorIndex];
-      if (null !== item && "-1" === item.id) {
+      if (null === item || undefined === item)
+        return;
+      if ("-1" === item.id) {
         return this._removeRow()
       }
       bus.$emit('status', `准备删除执行器「${item.name}(${item.key})」`)
