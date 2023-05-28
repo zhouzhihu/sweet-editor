@@ -20,7 +20,7 @@
               <sweet-input :focus="() => (actuatorIndex = key)" :value.sync="item.name" style="width: 100%"/>
             </div>
             <div style="width:135px">
-              <sweet-select :border="false" :focus="() => (actuatorIndex = key)" :options="types" :value.sync="item.type" default-value="cron" style="width: 100%"/>
+              <sweet-select :border="false" :focus="() => (actuatorIndex = key)" :options="types" :value.sync="item.type" default-value="task" style="width: 100%"/>
             </div>
             <div style="width:120px">
               <sweet-input :focus="() => (actuatorIndex = key)" :value.sync="item.key" style="width: 100%"/>
@@ -59,7 +59,7 @@ export default {
       actuators: [],
       actuatorIndex: 0,
       types: [
-          {value: 'cron', text: '定时任务'},
+          {value: 'task', text: '定时任务'},
           {value: 'mq', text: 'RabbitMQ'}
         ],
     }
@@ -117,7 +117,7 @@ export default {
       }
     },
     addRow() {
-      this.actuators.push({id: "-1", name: '', type: 'cron', key: '', userName: '', apiId: this.info?.id ?? -1, config: ''})
+      this.actuators.push({id: "-1", name: '', type: 'task', key: '', userName: '', apiId: this.info?.id ?? -1, config: ''})
       this.actuatorIndex = this.actuators.length - 1
       this.$forceUpdate()
     },
