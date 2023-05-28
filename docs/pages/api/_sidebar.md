@@ -17,3 +17,4 @@
   * [Wechat插件](/pages/api/wechat.md)
   * [RESTful插件](/pages/api/restful.md)
   * [Excel插件](/pages/api/excel.md)
+  * [RabbitMQ插件](/pages/api/mq.md)

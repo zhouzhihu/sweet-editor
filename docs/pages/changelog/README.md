@@ -1,9 +1,20 @@
 # 更新日志  <!-- {docsify-ignore-all} -->
 
+
+## [v1.0.0] 2023.05.27
+
+* 增加[API执行器](/pages/quick/apiActuator)功能：通过为`API`指定 `执行器`，扩展API调用方式。
+
+* 增加[RabbitMQ](/pages/plugin/mq)插件，集成`RabbitMQ`工具，实现异步消息队列通信API。
+
+* `RabbitMQ`消费者[执行器](/pages/plugin/mq?id=使用)`：指定API作为MQ的消费端，通过指定的监听`MQ数据源`和`数据队列名称`来执行API。
+
+* 修复导出功能：当API分组parentId为null时，导出时无法显示该分组问题；
+
 ## [v1.0.0] 2023.05.24
 ***
 
-* 增加`ExcelModule`插件，集成EasyExcel实现Excel流式导入、流式导出等功能；
+* 增加[ExcelModule](/pages/plugin/excel)插件，集成EasyExcel实现Excel流式导入、流式导出等功能；
 
 * [RESTfulModule](/pages/api/restful) 添加`expectJson()`方法，用于指定请求接口`响应类型(responseType)`为JSONObject，默认为String；
 

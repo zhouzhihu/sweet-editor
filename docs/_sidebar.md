@@ -4,6 +4,7 @@
   * [增删改查](/pages/quick/crud.md)
   * [单表CRUD](/pages/quick/table.md)
   * [事务Transaction](/pages/quick/transaction.md)
+  * [API执行器](pages/quick/apiActuator.md)
 
 * UI教程
 
@@ -31,3 +32,4 @@
   * [Wechat插件](/pages/plugin/wechat.md)
   * [RESTful插件](/pages/plugin/restful.md)
   * [Excel插件](/pages/plugin/excel.md)
+  * [RabbitMQ插件](/pages/plugin/mq.md)
