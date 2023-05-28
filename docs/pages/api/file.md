@@ -26,6 +26,14 @@ SweetFileModule为Sweet-API提供服务器文件操作接口
 this.sweetFile.upload(multipartFile, parentId, key);
 
 /**
+ * 上传文件到指定目录
+ * @param {MultipartFile} multipartFile 文件
+ * @param {string} path 路径目录
+ * @returns {String} 上传后路径
+ */
+this.sweetFile.upload(MultipartFile multipartFile,  path);
+
+/**
  * 获取文件管理中指定【关键字】的文件完整路径
  * @param {string} key 文件在文件管理中的[关键字]
  * @returns {string} 文件路径

@@ -10,6 +10,15 @@ SweetModule提供接口间相互调用的execute方法，主要用于公共接�
 ***
 
 ```js
+
+/**
+ * 执行SweetAPI中的接口,原始内容，不包含code以及message信息
+ * @param {string} method 请求方法
+ * @param {string} path 请求路径，可以通过右键点击需要调用的接口选择【复制相对路径】获得
+ * @returns {<T>}
+ */
+this.sweet.execute("GET", "/api/test");
+
 /**
  * 执行SweetAPI中的接口,原始内容，不包含code以及message信息
  * @param {string} method 请求方法

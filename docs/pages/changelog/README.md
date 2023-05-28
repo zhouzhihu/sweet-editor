@@ -5,9 +5,15 @@
 
 * 增加[API执行器](/pages/quick/apiActuator)功能：通过为`API`指定 `执行器`，扩展API调用方式。
 
-* 增加[RabbitMQ](/pages/plugin/mq)插件，集成`RabbitMQ`工具，实现异步消息队列通信API。
+* 增加[RabbitMQ](/pages/plugin/mq)插件：集成`RabbitMQ`工具，实现异步消息队列通信API。
 
-* `RabbitMQ`消费者[执行器](/pages/plugin/mq?id=使用)`：指定API作为MQ的消费端，通过指定的监听`MQ数据源`和`数据队列名称`来执行API。
+* 增加[RabbitMQ消费者执行器](/pages/plugin/mq?id=使用)：指定`API`作为`MQ的消费端`，通过指定的监听`MQ数据源`和`数据队列名称`来执行API。
+
+* [SweetFile插件](/pages/api/file)增加`上传文件到指定目录`API；
+
+* [Sweet插件](/pages/api/sweet)增加`不带context的API执行接口`API；
+
+* 修复`db插件`的`SQL操作`在`MYSQL数据库`别名错误问题；
 
 * 修复导出功能：当API分组parentId为null时，导出时无法显示该分组问题；
 
