@@ -33,3 +33,4 @@
   * [RESTful插件](/pages/plugin/restful.md)
   * [Excel插件](/pages/plugin/excel.md)
   * [RabbitMQ插件](/pages/plugin/mq.md)
+  * [Task插件](/pages/plugin/task.md)
