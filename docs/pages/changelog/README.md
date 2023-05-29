@@ -5,7 +5,9 @@
 
 * 增加[API执行器](/pages/quick/apiActuator)功能：通过为`API`指定 `执行器`，扩展API调用方式。
 
-* 增加[RabbitMQ](/pages/plugin/mq)插件：集成`RabbitMQ`工具，实现异步消息队列通信API。
+* 增加[RabbitMQ插件](/pages/plugin/mq)：集成`RabbitMQ`工具，实现异步消息队列通信API。
+
+* 增加[Task插件](/pages/plugin/task)：集成SpringBoot内置的定时任务调度，满足基本的调度要求。
 
 * 增加[RabbitMQ消费者执行器](/pages/plugin/mq?id=使用)：指定`API`作为`MQ的消费端`，通过指定的监听`MQ数据源`和`数据队列名称`来执行API。
 
