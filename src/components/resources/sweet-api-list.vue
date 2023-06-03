@@ -774,7 +774,7 @@ export default {
                 let params = JSON.parse(JSON.stringify(this.draggableItem))
                 params.parentId = this.draggableTargetItem.id
                 bus.$emit('status', `准备移动接口分组「${params.name}」`)
-                requestGroup(`/${contants.ESB_SERVICE_NAME}/group/update`, params).success(data => {
+                request.send(`/${contants.ESB_SERVICE_NAME}/api/${this.draggableItem.id}/move`, {groupId: this.draggableTargetItem.id}).success(data => {
                   bus.$emit('report', 'group_update')
                   // 先删除移动前的分组
                   this.deleteOrAddGroupToTree(this.tree, this.draggableItem, true)
