@@ -1,7 +1,24 @@
 # 更新日志  <!-- {docsify-ignore-all} -->
 
+## [v1.0.0] 2023.05.29
+***
+
+* 去掉[Response插件](/pages/api/response)的Feign`download`接口；
+
+* 去掉[Request插件](/pages/api/request)的`getEgdHeader`接口；
+
+* 优化[RabbitMQ插件](/pages/plugin/mq)，增加发送时设置请求头接口，去掉`sendUser`监听参数，用`header`监听参数替代等;
+
+* 修复API脚本`表达式验证`功能；
+
+* 修复DB组件exclude排除一系列方法无效问题，修改为：根据用户实际输出字段模式来排除；
+  
+  例如：字段user_name,默认情况下用exclude("user_name")来排除，如果使用camel()，则排除为exclude("userName")。
+
+* 修复API分组拖拽移动功能；
 
 ## [v1.0.0] 2023.05.27
+***
 
 * 增加[API执行器](/pages/quick/apiActuator)功能：通过为`API`指定 `执行器`，扩展API调用方式。
 

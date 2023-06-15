@@ -12,11 +12,23 @@
 ```js
 // 发送消息
 mq.send("test2", 30000);
+// 发送消息并设置头信息，x-tenant-header为内置，代表租户标识
+mq.send("test2", 30000, {"x-tenant-header": this.context.tenant});
 // 指定数据源发送消息
 mq.mq("mq").send("test2", 30000);
+// 发送消息并设置头信息，x-tenant-header为内置，代表租户标识
+mq.mq("mq").send("test1", 50000, {"x-tenant-header": this.context.tenant});
 ```
 
-在`API执行器`中设置MQ消费端参数，在API编辑器中通过`sendUser`内置变量获取，通过`message`内置变量获取发送过来的消息内容。
+通过`mq`关键字获取MQ消息
+
+```js
+this.log.info("头信息{}", headers);
+this.log.info("获取头信息元素：{}", headers.get("x-tenant-header"));
+this.log.info("获取头信息内容：{}", message);
+```
+
+在`API执行器`中设置MQ消费端参数，在API编辑器中通过`headers`内置变量获取MQ头信息，通过`message`内置变量获取发送过来的消息内容。
 
 ![执行器](../../_media/quick/apiActuator.png ':size=60%')
 
