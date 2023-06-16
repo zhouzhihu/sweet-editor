@@ -70,7 +70,7 @@ export default {
   methods: {
     initData() {
       let infoId = this.info?.id ?? -1
-      if ("" === infoId)
+      if (-1 === infoId)
         return
       bus.$emit('status', '正在初始化API执行器')
       return new Promise((resolve) => {
