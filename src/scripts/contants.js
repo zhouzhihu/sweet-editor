@@ -24,13 +24,13 @@ const contants = {
 
   // ========================================== 不需要登录配置 ===========================
   // // 基础路径（网关地址）
-  // BASE_URL: 'http://10.1.11.151:19016',
+  // BASE_URL: 'http://localhost:19016',
   // BASE_URL_STORE: 'Sweet-Base-URL',
   // // ESB服务名
   // ESB_SERVICE_NAME: 'sweet-api',
   // ESB_SERVICE_NAME_STORE: 'Sweet-ESB-Service',
   // // WebSocket服务地址
-  // WEBSOCKET_SERVER: 'http://10.1.11.151:19016/sweet-api',
+  // WEBSOCKET_SERVER: 'http://localhost:19016/sweet-api',
   // WEBSOCKET_SERVER_STORE: 'Sweet-Websocket-Service',
   // // 认证服务名称
   // AUTH_SERVICE_NAME: '',
