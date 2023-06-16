@@ -131,8 +131,12 @@ export default {
       this.info = info
     })
     bus.$on('login',() => {
-      bus.$emit('status', '获取当前登录用户信息')
-      request.send(`/${contants.AUTH_SERVICE_NAME}/current/user`, [], {method: 'GET'}).success(user => this.user = user)
+      if ("" !== contants.AUTH_SERVICE_NAME) {
+        bus.$emit('status', '获取当前登录用户信息')
+        request.send(`/${contants.AUTH_SERVICE_NAME}/current/user`, [], {method: 'GET'}).success(user => this.user = user)
+      } else {
+        bus.$emit('status', '无需登录，不需要获取用户信息')
+      }
     })
     this.switchTheme(store.get('skin') || this.config.defaultTheme || 'default')
   },

@@ -113,9 +113,7 @@ export default {
       link = link + '/' + contants.BASE_URL
     }
     bus.$on('login', () => {
-      contants.HEADER_REQUEST_SESSION_VALUE = new Date().getTime() + '' + Math.floor(Math.random() * 100000)
-      let socketUrl = contants.WEBSOCKET_SERVER.replace("https","ws").replace("http","ws") + "/imserver/" + contants.HEADER_REQUEST_SESSION_VALUE
-      this.websocket = new SweetWebSocket(socketUrl)
+      this.createWebSocket()
     })
     contants.DEFAULT_EXPAND = this.config.defaultExpand !== false
     contants.JDBC_DRIVERS = this.config.jdbcDrivers || []
@@ -269,17 +267,28 @@ export default {
     async login() {
       contants.HEADER_SWEET_TOKEN_VALUE = store.get(contants.HEADER_SWEET_TOKEN) || contants.HEADER_SWEET_TOKEN_VALUE
       bus.$emit('status', '尝试自动登录')
-      request.send(`/${contants.AUTH_SERVICE_NAME}/current/user`, [], {method: 'GET'}).success(isLogin => {
-        if (isLogin) {
-          bus.$emit('status', '自动登录成功')
-          this.onLogin()
-        } else {
+      if ("" !== contants.AUTH_SERVICE_NAME) {
+        request.send(`/${contants.AUTH_SERVICE_NAME}/current/user`, [], {method: 'GET'}).success(isLogin => {
+          if (isLogin) {
+            bus.$emit('status', '自动登录成功')
+            this.onLogin()
+          } else {
+            this.showLogin = true
+          }
+        }).error(info => {
+          bus.$emit('status', '自动登录失败！')
           this.showLogin = true
-        }
-      }).error(info => {
-        bus.$emit('status', '自动登录失败！')
-        this.showLogin = true
-      })
+        })
+      } else {
+        bus.$emit('status', '无需登录')
+        this.onLogin();
+        this.createWebSocket();
+      }
+    },
+    createWebSocket() {
+      contants.HEADER_REQUEST_SESSION_VALUE = new Date().getTime() + '' + Math.floor(Math.random() * 100000)
+      let socketUrl = contants.WEBSOCKET_SERVER.replace("https","ws").replace("http","ws") + "/imserver/" + contants.HEADER_REQUEST_SESSION_VALUE
+      this.websocket = new SweetWebSocket(socketUrl)
     },
     /**
      * 传入id来打开对应api或者function
