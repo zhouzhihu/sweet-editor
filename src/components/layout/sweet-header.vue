@@ -29,6 +29,9 @@
     <span title="重新加载所有数据" @click="refresh">
       <i class="ma-icon ma-icon-refresh"></i>
     </span>
+    <span title="系统配置" @click="doSetting">
+      <i class="ma-icon ma-icon-settings"></i>
+    </span>
     <span v-if="user && user.userId && user.nickName" @click="logout" :title="user.nickName">
       <i class="ma-icon ma-icon-logout"></i>
     </span>
@@ -251,6 +254,9 @@ export default {
       store.set('skin', $theme)
       monaco.editor.setTheme($theme)
       this.$emit('update:themeStyle', this.themeStyle)
+    },
+    doSetting() {
+      bus.$emit('setting')
     },
     refresh() {
       bus.$emit('status', `准备刷新资源`)

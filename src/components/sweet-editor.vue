@@ -2,6 +2,7 @@
   <div ref="container" :style="themeStyle" class="ma-container" tabindex="0">
     <sweet-loading v-if="loading" :title.sync="config.title" :version.sync="config.version" />
     <sweet-login v-if="showLogin" :onLogin="onLogin" />
+    <sweet-setting v-if="showSetting" :onSetting="onSetting" />
     <!-- 顶部Header -->
     <sweet-header :config="config" :themeStyle.sync="themeStyle" class="not-select" />
     <ul class="ma-toolbar-container not-select">
@@ -34,6 +35,7 @@ import bus from '@/scripts/bus.js'
 import SweetLoading from './common/sweet-loading.vue'
 import SweetHeader from './layout/sweet-header.vue'
 import SweetLogin from './layout/sweet-login.vue'
+import SweetSetting from './layout/sweet-setting.vue'
 import SweetStatusBar from './layout/sweet-status-bar.vue'
 import SweetOptions from './layout/sweet-options.vue'
 import SweetApiList from './resources/sweet-api-list.vue'
@@ -70,6 +72,7 @@ export default {
     SweetOptions,
     SweetLoading,
     SweetLogin,
+    SweetSetting,
     SweetDatasourceList,
     SweetRecentOpened
   },
@@ -81,6 +84,7 @@ export default {
       toolboxWidth: 'auto', //工具条宽度
       themeStyle: {},
       showLogin: false,
+      showSetting: false,
       websocket: null,
       onLogin: () => {
         this.showLogin = false
@@ -93,6 +97,11 @@ export default {
           bus.$emit('login')
         })
       },
+      onSetting: () => {
+        this.showSetting = false
+        this.onLogin()
+        this.createWebSocket();
+      }
     }
   },
   beforeMount() {
@@ -211,6 +220,12 @@ export default {
     bus.$on('logout', () => {
       this.showLogin = true
       this.websocket.close()
+    })
+    bus.$on('setting', () => {
+      this.showSetting = true
+    })
+    bus.$on('cancelSetting', () => {
+      this.showSetting = false
     })
     bus.$on('showLogin', () => this.showLogin = true)
     bus.$on('position-api', (id) => {
