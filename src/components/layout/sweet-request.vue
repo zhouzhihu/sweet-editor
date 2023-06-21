@@ -385,7 +385,7 @@
         }
       },
       valueCopy(newBody, oldBody, arrayFlag = false) {
-        if (oldBody.length === 0) {
+        if (null === oldBody || oldBody.length === 0) {
           return newBody
         }
         let that = this;

@@ -18,7 +18,7 @@
         </div>
       </div>
       <template  v-if="item.dataType === 'Object' || item.dataType === 'Array'" >
-        <sweet-json-tree :jsonData="item.children" :indentLevel="indentLevel | createLevel(jsonData, item, index)" :forceUpdate="forceUpdate" v-on="$listeners"/>
+        <sweet-json-tree v-if="null !== item.children" :jsonData="item.children" :indentLevel="indentLevel | createLevel(jsonData, item, index)" :forceUpdate="forceUpdate" v-on="$listeners"/>
       </template>
     </li>
   </ul>
