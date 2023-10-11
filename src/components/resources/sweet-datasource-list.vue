@@ -104,7 +104,7 @@
           <label>maxRows</label>
           <sweet-input :value.sync="datasourceObj.maxRows" placeholder="最多返回条数，-1未不限制"/>
         </div>
-        
+
         <div class="ds-form" v-show="datasourceObj.type === 'wechat'">
           <label>CorpId</label>
           <sweet-input :value.sync="datasourceObj.corpId" placeholder="企业微信的corpId"/>
@@ -124,6 +124,23 @@
         <div class="ds-form" v-show="datasourceObj.type === 'wechat'">
           <label>AesKey</label>
           <sweet-input :value.sync="datasourceObj.aesKey" placeholder="应用中的 “接受消息” 部分的 “接收消息服务器配置” 里的EncodingAESKey值"/>
+        </div>
+
+        <div class="ds-form" v-show="datasourceObj.type === 'wxmp'">
+          <label>AppId</label>
+          <sweet-input :value.sync="datasourceObj.appId" placeholder="开发者ID"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'wxmp'">
+          <label>Secret</label>
+          <sweet-input :value.sync="datasourceObj.secret" placeholder="开发者密码"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'wxmp'">
+          <label>Token</label>
+          <sweet-input :value.sync="datasourceObj.token" placeholder="基本配置的 “服务器配置” 里的Token值"/>
+        </div>
+        <div class="ds-form" v-show="datasourceObj.type === 'wxmp'">
+          <label>AesKey</label>
+          <sweet-input :value.sync="datasourceObj.aesKey" placeholder="基本配置的 “服务器配置” 里的EncodingAESKey值"/>
         </div>
 
         <div class="ds-form" v-show="datasourceObj.type === 'mq'">
@@ -210,6 +227,8 @@ export default {
         secret: "",
         token: "",
         aesKey: "",
+        // wxmp属性
+        appId: "",
         // mq属性
         username: "",
         virtualHost: "",
@@ -253,7 +272,8 @@ export default {
         {text: 'Redis', value: 'redis'},
         {text: 'Elasticsearch', value: 'es'},
         {text: '企业微信', value: 'wechat'},
-        {text: 'RabbitMQ', value: 'mq'},
+        {text: '微信公众号', value: 'wxmp'},
+        {text: 'RabbitMQ', value: 'mq'}
       ],
       editor: null,
       // 是否展示loading
