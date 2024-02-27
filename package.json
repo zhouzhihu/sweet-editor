@@ -7,6 +7,9 @@
   "scripts": {
     "serve": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service serve",
     "build": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build",
+    "build:prod-rpms": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build --mode prod-rpms",
+    "build:prod-zhdj": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build --mode prod-zhdj",
+    "build:prod-lyffp": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build --mode prod-lyffp",
     "lint": "vue-cli-service lint",
     "build:lib": "vue-cli-service build --name sweet-editor --target lib --formats umd-min --entry ./src/index.js"
   },
